@@ -1,0 +1,53 @@
+[detailed description and highlights]
+
+Summary
+--
+* Getting Started
+* The Requestor
+* Request Building
+* URI Building (MultivaluedParamComposition)
+* Response Handling (Promise)
+  - onDone
+  - onFailure
+  - onProgress
+  - Filtering Result
+  - Piping Result
+  - Deferring Multiple Requests
+  - Accessing the HTTP Response
+* JSON Auto Serialization
+  - POJOs (gwt-jackson)
+  - JavaBean Interfaces (AutoBeans)
+  - Overlays
+  - JsInterop
+* Custom Serialization
+  - Defining a Serializer
+  - Defining a Deserializer
+  - Defining a SerDes
+  - Binding Abstract Types to Impls
+  - Multi-Content Serialization per Type
+* Form Requests
+* Basic Authentication
+* Advanced Headers
+* Filtering
+  - RequestFilter
+  - ResponseFilter
+* Upload Requests
+  - Uploading Files
+* Customizing Connection Implementation
+  - Server
+  - ServerConnection
+
+* Tutorials
+  - General Recommendations
+  - Handling Token Authentication in REST APIs
+  - Offline-First Apps with Requestor
+
+Installation
+--
+[maven]
+
+Usage
+--
+[Requestor gwt module import]
+[RequestorWithGwtJackson gwt module import]
+[RequestorWithAutoBean gwt module import]

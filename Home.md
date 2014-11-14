@@ -4,7 +4,7 @@
 Summary
 --
 * Getting Started
-* [The Requestor](/The-Requestor)
+* [The Requestor](/reinert/requestor/wiki/The-Requestor)
 * Request Building
 * URI Building (MultivaluedParamComposition)
 * Response Handling (Promise)

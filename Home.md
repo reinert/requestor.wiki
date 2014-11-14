@@ -1,5 +1,6 @@
 [detailed description and highlights]
 
+
 Summary
 --
 * Getting Started
@@ -36,15 +37,16 @@ Summary
 * Customizing Connection Implementation
   - Server
   - ServerConnection
-
 * Tutorials
   - General Recommendations
   - Handling Token Authentication in REST APIs
   - Offline-First Apps with Requestor
 
+
 Installation
 --
 [maven]
+
 
 Usage
 --

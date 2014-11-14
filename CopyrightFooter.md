@@ -1,1 +1,0 @@
-Licensed under the [Apache License, Version 2.0](https://github.com/reinert/requestor/blob/master/LICENSE). Copyright 2014 [Danilo Reinert](http://reinert.io).

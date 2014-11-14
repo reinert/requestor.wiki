@@ -19,3 +19,7 @@ Every registration made in the Requestor returns a [HandlerRegistration](http://
 
 ### Configurations
 * [setDefaultContentType](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/Requestor.html#setDefaultContentType(java.lang.String)) - Set the default content-type and accept header for every request. The content-type header in a request affects the requestor's serializer matching process. When setting the accept header, you are telling the server to give you back a response with that content-type, which will affect the requestor's deserializer matching process. This property is set to "application/json" by default.
+
+### Default Configurations
+* Serializers/Deserializer - Two miscellaneous serdes are provided by default: VoidSerdes (java type = Void; content-type pattern = */*) and TextSerdes (java type = String; content-type pattern = */*). Futhermore, 'application/json' serdes for the types JavaScriptObject (Overlay Types), String, Boolean, Number, Integer, Double, Long, Short, BigDecimal and BigInteger are also provided. Finally, a 'application/x-www-form-urlencoded' serializer for FormData is built in the container.
+* Content-Type and Accept Headers - By default, all requests are enhanced with "application/json" Content-Type and Accept headers. You can change it using the method `Requestor#setDefaultContentType" .

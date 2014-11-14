@@ -18,13 +18,18 @@ Summary
 * JSON Auto Serialization
   - POJOs (gwt-jackson)
   - JavaBean Interfaces (AutoBeans)
+    - Remember about Providers!
   - Overlays
   - JsInterop
 * Custom Serialization
   - Defining a Serializer
   - Defining a Deserializer
   - Defining a SerDes
-  - Binding Abstract Types to Impls
+  - Custom JSON Serializarion
+    - JsonSerdes
+    - JsonObjectSerdes
+    - Collection Providers
+  - Binding Abstract Types to Impls (check instanceof in de/serialization)
   - Multi-Content Serialization per Type
 * Form Requests
 * Basic Authentication

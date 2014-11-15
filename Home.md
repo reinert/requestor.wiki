@@ -1,4 +1,4 @@
-[detailed description and highlights]
+[detailed description, goals and highlights]
 
 
 Summary

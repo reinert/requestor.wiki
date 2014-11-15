@@ -3,7 +3,7 @@ One of the goals of Requestor is to provide a Fluent-Style API benefiting us wit
 [`RequestBuilder`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestBuilder.html) interface is designed to be fluent and reusable. You can sweetly construct your request through chaining methods:
 
 ```java
-Requestor.request("uri")
+requestor.request("uri")
         .contentType("application/json")
         .accept("application/json")
         .header("Cache-Control", "no-cache")

@@ -9,7 +9,7 @@ Summary
 * URI Building (MultivaluedParamComposition)
 * Response Handling (Promise)
   - onDone
-  - onFailure
+  - onFail
   - onProgress
   - Filtering Result
   - Piping Result

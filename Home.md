@@ -11,6 +11,7 @@ Summary
   - onDone
   - onFail
   - onProgress
+  - onAlways
   - Filtering Result
   - Piping Result
   - Deferring Multiple Requests

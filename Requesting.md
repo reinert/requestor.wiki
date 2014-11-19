@@ -56,7 +56,7 @@ p.done(new DoneCallback<Collection<Book>>() {
 });
 ```
 
-In the two-arg overload, the second arg can be any class extending from `Collection`. Notice that this method will always return a `PromiseCallback<Collection<T>>`, regardless of the second class argument passed. That happens because it's not possible to declare "generics of generics" in Java. Nevertheless, there are two callbacks that can help you not perform typecasts all the time: [`ListDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/ListDoneCallback.html) and [`SetDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/SetDoneCallback.html). These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
+In the two-arg overload, the second argument can be any class extending from `Collection`. Notice that this method will always return a `PromiseCallback<Collection<T>>`, regardless of the second class passed. That happens because it's not possible to declare "generics of generics" in Java. Nevertheless, there are two callbacks that can help you not perform typecasts all the time: [`ListDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/ListDoneCallback.html) and [`SetDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/SetDoneCallback.html). These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
 
 ```java
 // ListDoneCallback - automatically casts Collection<T> to List<T>

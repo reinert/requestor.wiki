@@ -1,5 +1,8 @@
 [detailed description, goals and highlights]
 
+Goals:
+* Fluent API
+* Favor good design to magic (code generation)
 
 Summary
 --

@@ -26,7 +26,7 @@ Dispatch methods can have up to three overloads:
 **1)** `{http-method}()`: The no-arg signature provides a `RequestPromise<Void>`. It's then assumed that no payload will be received in the response.
 
 ```java
-RequestPromise promise = requestor.request("/server/books/1").delete(); // here delete has no args
+RequestPromise<Void> promise = requestor.request("/server/books/1").delete(); // here delete has no args
 promise.done(new DoneCallback<Void>() {
         public void onDone(Void result) {
             ...
@@ -37,7 +37,7 @@ promise.done(new DoneCallback<Void>() {
 **2)** `{http-method}(Class<T>)`: The one-arg signature provides a `RequestPromise<T>`. It's expected that a response with a single serialized object T will be received.
 
 ```java
-RequestPromise promise = requestor.request("/server/books").post(Book.class); // here post has one class arg
+RequestPromise<Book> promise = requestor.request("/server/books").post(Book.class); // here post has one class arg
 promise.done(new DoneCallback<Book>() {
         public void onDone(Book result) {
             ...
@@ -48,7 +48,7 @@ promise.done(new DoneCallback<Book>() {
 **3)** `{http-method}(Class<T>, Class<C>)`: The two-arg signature provides a `RequestPromise<Collection<T>>`, thus expecting a response with a serialized array of T in the payload. The type C is the collection which will hold the elements in the deserialization process.
 
 ```java
-RequestPromise p = requestor.request("/server/books").get(Book.class, Collection.class); // get has two class args
+RequestPromise<Collection<Book>> p = requestor.request("/server/books").get(Book.class, Collection.class); // get has two class args
 p.done(new DoneCallback<Collection<Book>>() {
         public void onDone(Collection<Book> result) {
             ...

@@ -3,7 +3,7 @@ One of the goals of Requestor is to provide a Fluent-Style API benefiting us wit
 [`RequestBuilder`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestBuilder.html) interface is designed to be fluent and reusable. You can sweetly construct your request through chaining methods:
 
 ```java
-requestor.request("uri")
+requestor.request("url")
         .contentType("application/json")
         .accept("application/json")
         .header("Cache-Control", "no-cache")
@@ -15,11 +15,11 @@ requestor.request("uri")
         ...
 ```
 
-When calling `Requestor#request(String)` you actually receive a [`RequestDispatcher`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestDispatcher.html) which is a `RequestBuilder` but with additional dispatching capabilities.
+When calling `Requestor#request(String)` you actually receive a [`RequestInvoker`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestInvoker.html) which is a `RequestBuilder` but with additional dispatching capabilities.
 
-In order to dispatch a request, you must call a **dispatch method** - method named similarly to the *HTTP Method*. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. `RequestDispatcher` currently enables you to dispatch the *HTTP Methods* `GET`, `POST`, `PUT`, `DELETE` and `HEAD`.
+In order to dispatch a request, you must call a **dispatch method** - method named similarly to the *HTTP Method*. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. `RequestInvoker` currently enables you to dispatch the *HTTP Methods* `GET`, `POST`, `PUT`, `DELETE` and `HEAD`.
 
-After calling a dispatch method, the `RequestDispatcher` gives you back a [`RequestPromise`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestPromise.html) which will enable you to handle the possible results of the request flexibly. See [Handling Responses with Promises](#) for more details.
+After calling a dispatch method, the `RequestInvoker` gives you back a [`RequestPromise`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestPromise.html) which will enable you to handle the possible results of the request flexibly. See [Handling Responses with Promises](#) for more details.
 
 Dispatch methods can have up to three overloads:
 
@@ -87,4 +87,4 @@ requestor.request("/server/books").get(Book.class, TreeSet.class).done(new SetDo
 });
 ```
 
-[Write about holding a RequestDispatcher instance and using it in different times for dispatching different methods]
+[Write about holding a RequestInvoker instance and using it in different times for dispatching different methods]

@@ -2,6 +2,7 @@
 
 Goals:
 * Fluent API
+* Extensible design
 * Favor good design to magic (code generation)
 
 Summary

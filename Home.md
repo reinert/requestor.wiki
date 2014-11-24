@@ -9,8 +9,8 @@ Design Goals:
 Summary
 --
 * Getting Started
-* [The Requestor](/reinert/requestor/wiki/The-Requestor)
-* [Requesting](/reinert/requestor/wiki/Requesting)
+* [[The Requestor]]
+* [[Requesting]]
 * URI Building (MultivaluedParamComposition)
 * Response Handling (Promise)
   - onDone

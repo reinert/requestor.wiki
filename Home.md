@@ -1,9 +1,10 @@
 [detailed description, goals and highlights]
 
-Goals:
+Design Goals:
 * Fluent API
-* Extensible design
+* Extensibility
 * Favor good design to magic (code generation)
+* Enable external implementation of underlying services (serialization, communication, etc)
 
 Summary
 --

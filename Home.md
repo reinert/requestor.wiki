@@ -40,9 +40,10 @@ Summary
 * Form Requests
 * Basic Authentication
 * Advanced Headers
-* Filtering
-  - RequestFilter
-  - ResponseFilter
+* Filters and Interceptors
+  - Filters
+  - Interceptors
+  - Processing Cycle 
 * Upload Requests
   - Uploading Files
 * Customizing Connection Implementation

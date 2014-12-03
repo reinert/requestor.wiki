@@ -21,6 +21,7 @@ Summary
   - Piping Result
   - Deferring Multiple Requests
   - Accessing the HTTP Response
+  - Retrieving the Raw Payload
 * JSON Auto Serialization
   - POJOs (gwt-jackson)
   - JavaBean Interfaces (AutoBeans)
@@ -31,24 +32,23 @@ Summary
   - Defining a Serializer
   - Defining a Deserializer
   - Defining a SerDes
-  - Custom JSON Serializarion
+  - Custom JSON Serialization
     - JsonSerdes
     - JsonObjectSerdes
     - Collection Providers
   - Binding Abstract Types to Impls (check instanceof in de/serialization)
   - Multi-Content Serialization per Type
 * Form Requests
-* Basic Authentication
 * Advanced Headers
 * Filters and Interceptors
   - Filters
   - Interceptors
   - Processing Cycle 
-* Upload Requests
+* Upload
   - Uploading Files
-* Customizing Connection Implementation
-  - Server
-  - ServerConnection
+  - Monitoring Upload Progress
+* Customizing Dispatch Implementation
+  - RequestDispatcher
 * Tutorials
   - General Recommendations
   - Handling Token Authentication in REST APIs

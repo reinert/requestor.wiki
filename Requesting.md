@@ -17,6 +17,7 @@ requestor.request("url")
 
 When calling `Requestor#request(String)` you actually receive a [`RequestInvoker`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestInvoker.html) which is a `RequestBuilder` but with additional dispatching capabilities.
 
+### HTTP Dispatch Methods
 In order to dispatch a request, you must call a **dispatch method** - method named similarly to the *HTTP Method*. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. `RequestInvoker` currently enables you to dispatch the *HTTP Methods* `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `PATCH` and `OPTIONS`.
 
 After calling a dispatch method, the `RequestInvoker` gives you back a [`RequestPromise`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestPromise.html) which will enable you to handle the possible results of the request flexibly. See [Handling Responses with Promises](#) for more details.
@@ -56,22 +57,27 @@ p.done(new DoneCallback<Collection<Book>>() {
 });
 ```
 
-In the two-arg overload, the second argument can be any class extending from `Collection`. Notice that this method will always return a `PromiseCallback<Collection<T>>`, regardless of the second class passed. That happens because it's not possible to declare "generics of generics" in Java. Nevertheless, there are two callbacks that can help you not perform typecasts all the time: [`ListDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/ListDoneCallback.html) and [`SetDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/SetDoneCallback.html). These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
+In the two-arg overload, the second argument can be any class extending from `Collection`. Notice that this method will always return a `PromiseCallback<Collection<T>>`, regardless of the second class passed. That happens because it's not possible to declare "generics of generics" in Java. However there is a simple solution to improve our programmability...
+
+### Auto-casting collection callbacks (ListDoneCallback and SetDoneCallback)
+Two callbacks are provided to help us not perform typecasts all the time: [`ListDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/ListDoneCallback.html) and [`SetDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/SetDoneCallback.html). These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
 
 ```java
 // ListDoneCallback - automatically casts Collection<T> to List<T>
-requestor.request("/server/books").get(Book.class, List.class).done(new ListDoneCallback<Book>() {
-        public void onDone(List<Book> result) {
-            ...
-        }
-});
+requestor.request("/server/books").get(Book.class, List.class)
+        .done(new ListDoneCallback<Book>() {
+            public void onDone(List<Book> result) {
+                ...
+            }
+        });
 
 // SetDoneCallback - automatically casts Collection<T> to Set<T>
-requestor.request("/server/books").get(Book.class, Set.class).done(new SetDoneCallback<Book>() {
-        public void onDone(Set<Book> result) {
-            ...
-        }
-});
+requestor.request("/server/books").get(Book.class, Set.class)
+        .done(new SetDoneCallback<Book>() {
+            public void onDone(Set<Book> result) {
+                ...
+            }
+        });
 
 // You can use them with any Set or List implementations
 requestor.request("/server/books").get(Book.class, LinkedList.class).done(new ListDoneCallback<Book>() {

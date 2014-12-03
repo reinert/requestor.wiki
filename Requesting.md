@@ -18,7 +18,7 @@ requestor.request("url")
 When calling `Requestor#request(String)` you actually receive a [`RequestInvoker`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestInvoker.html) which is a `RequestBuilder` but with additional dispatching capabilities.
 
 ### HTTP Dispatch Methods
-In order to dispatch a request, you must call a **dispatch method** - method named similarly to the HTTP Method. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. `RequestInvoker` currently enables you to dispatch the methods *GET*, *POST*, *PUT*, *DELETE*, *HEAD*, *PATCH* and *OPTIONS*.
+In order to dispatch a request, you must call a **dispatch method** - method named similarly to the HTTP Method. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. `RequestInvoker` currently enables you to send the methods *GET*, *POST*, *PUT*, *DELETE*, *HEAD*, *PATCH* and *OPTIONS*.
 
 After calling a dispatch method, the `RequestInvoker` gives you back a [`RequestPromise`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestPromise.html) which will enable you to handle the possible results of the request flexibly. See [Handling Responses with Promises](#) for more details.
 
@@ -106,7 +106,7 @@ In order to enhance your request with custom headers, you can resort to the `Req
 
 `RequestBuilder#contentType` and RequestBuilder#accept` are shortcuts to setting Content-Type and Accept headers respectively.
 
-### Iimeout
+###  Timeout
 By calling `RequestBuilder#timeout` you can set the max time *in milliseconds* to wait the request to respond. If the request exceeds this time, then the fail callbacks will be fired with a [`RequestTimeoutException`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestTimeoutException.html). You can only set positive values for timeout. The default value is Zero, which means there is no timeout. Negative values are disregarded.
 
 ### Basic Authentication

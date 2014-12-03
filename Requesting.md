@@ -66,31 +66,33 @@ Two callbacks are provided to help us not perform typecasts all the time: [`List
 // ListDoneCallback - automatically casts Collection<T> to List<T>
 requestor.request("/server/books").get(Book.class, List.class)
         .done(new ListDoneCallback<Book>() {
-            public void onDone(List<Book> result) {
-                ...
-            }
+                public void onDone(List<Book> result) {
+                    ...
+                }
         });
 
 // SetDoneCallback - automatically casts Collection<T> to Set<T>
 requestor.request("/server/books").get(Book.class, Set.class)
         .done(new SetDoneCallback<Book>() {
-            public void onDone(Set<Book> result) {
-                ...
-            }
+                public void onDone(Set<Book> result) {
+                    ...
+                }
         });
 
 // You can use them with any Set or List implementations
-requestor.request("/server/books").get(Book.class, LinkedList.class).done(new ListDoneCallback<Book>() {
-        public void onDone(List<Book> result) {
-            ...
-        }
-});
+requestor.request("/server/books").get(Book.class, LinkedList.class)
+        .done(new ListDoneCallback<Book>() {
+                public void onDone(List<Book> result) {
+                    ...
+                }
+        });
 
-requestor.request("/server/books").get(Book.class, TreeSet.class).done(new SetDoneCallback<Book>() {
-        public void onDone(Set<Book> result) {
-            ...
-        }
-});
+requestor.request("/server/books").get(Book.class, TreeSet.class)
+        .done(new SetDoneCallback<Book>() {
+                public void onDone(Set<Book> result) {
+                    ...
+                }
+        });
 ```
 
 [Write about holding a RequestInvoker instance and using it in different times for dispatching different methods]

@@ -95,4 +95,21 @@ requestor.request("/server/books").get(Book.class, TreeSet.class)
         });
 ```
 
-[Write about holding a RequestInvoker instance and using it in different times for dispatching different methods]
+### Reusing RequestInvoker instances
+When calling a dispatch method, the RequestInvoker builds a completely new request instance of the request under construction. It means that you can safely reuse a RequestInvoker instance to send several http requests without worrying if it can be modified by later processing (link to Filters and Interceptors).
+
+### Putting headers
+In order to enhance your request with custom headers, you can resort to the `RequestBuilder#header(String, String)` or `RequestBuilder#header(Header)` method. Using the [`Header`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/header/Header.html) class is particularly useful as Requestor API offers some [handful implementations](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/header/package-summary.html)
+
+`RequestBuilder#contentType` and RequestBuilder#accept` are shortcuts to setting Content-Type and Accept headers respectively.
+
+### Setting timeout
+By calling `RequestBuilder#timeout` you can set the max time in milliseconds to wait the request to respond. If the request exceeds this time, then the fail callbacks will be fired with a [`RequestTimeoutException`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestTimeoutException.html). You can only set positive values for timeout. The default value is Zero, which means there is no timeout. Negative values are disregarded.
+
+### Basic Authentication
+Requestor API enables you to easily perform HTTP Basic Authentication in your requests. You shoud just provide the correct credentials in `RequestBuilder#user` and `RequestBuilder#password`.
+
+### Sending payloads (the HTTP Body)
+Filling out a request with body content was carefully designed to be simple and powerful. Requestor has an underlying serialization mecanism that facilitates the request construction. 
+
+RequestBuilder interface only requires you to put any object in the `RequestBuilder#payload` method. Then the serialization engine will find the best suited serializer by matching both java type (class of the instance) and media-type (request's content-type header) with registered serializers. After finding the serializer, the payload is serialized and the request proceeds in the dispatching process. If no serializer was found, then a `SerializationException` is thrown indicating the class and media-type required for serialization. The exception is thrown because the nonexistence of a required serializer is an unacceptable error in your software.

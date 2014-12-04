@@ -29,7 +29,7 @@ String uri = UriBuilder.fromPath("server")
 // Produces "/server/resource?fieldA=stringValue&fieldB=1&fieldB=2&fieldB=3"
 ```
 
-## Matrix Parameters
+### Matrix Parameters
 
 ```java
 String uri = UriBuilder.fromPath("server")

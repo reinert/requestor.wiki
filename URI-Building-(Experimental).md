@@ -1,4 +1,4 @@
-Requestor API provides a UriBuilder to make it easy to build target URIs. Although it is working very well, it's still experimental because there's room for design improvements (Contribuitions are welcome!). Let's checkout some nice features from UriBuilder.
+Requestor API provides a UriBuilder to make it easy to build target URIs. Although it is working very well, it's still experimental because there's room for design improvements (contribuitions are welcome!). Checkout some nice features from UriBuilder.
 
 ### Fluent Building
 
@@ -11,12 +11,25 @@ String uri = UriBuilder.newInstance()
         .port(8888)
         .path("server")
         .segment("resource")
+        .fragment("first")
+        .build().toString();
+
+// Produces "http://user:pwd@host:8888/server/resource#first"
+```
+
+### Query Parameters
+
+```java
+String uri = UriBuilder.fromPath("server")
+        .segment("resource")
         .queryParam("fieldA", "stringValue")
         .queryParam("fieldB", 1, 2, 3)
         .build().toString();
 
 // Produces "http://user:pwd@host:8888/server/resource?fieldA=stringValue&fieldB=1&fieldB=2&fieldB=3"
 ```
+
+## Matrix Parameters
 
 ```java
 String uri = UriBuilder.fromPath("server")
@@ -51,4 +64,4 @@ String uri = UriBuilder.fromPath("server")
 // Produces "/server/?fieldB=1,2,3"
 ```
 
-*All produced Strings are correctly escaped.*
+**NOTE:** ***All produced Strings are correctly escaped.***

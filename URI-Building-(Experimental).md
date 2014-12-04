@@ -26,7 +26,7 @@ String uri = UriBuilder.fromPath("server")
         .queryParam("fieldB", 1, 2, 3)
         .build().toString();
 
-// Produces "http://user:pwd@host:8888/server/resource?fieldA=stringValue&fieldB=1&fieldB=2&fieldB=3"
+// Produces "/server/resource?fieldA=stringValue&fieldB=1&fieldB=2&fieldB=3"
 ```
 
 ## Matrix Parameters
@@ -53,7 +53,7 @@ String uri = UriBuilder.fromPath("server/{res}/{id}")
 
 ### Multivalued Parameters Composition Strategy
 
-Requestor API provides an abstraction called `MultivaluedParamComposition` that enables you to define how you want multivalued parameters to be composed. By default UriBuilder uses the `RepeatedParamStrategy` that repeats the parameter name with each value (as seen in the first example). There is another strategy called `CommaSeparatedValueStrategy` (see below). You can define your own too.
+Requestor API provides an abstraction called `MultivaluedParamComposition` that enables you to define how you want multivalued parameters to be composed. By default UriBuilder uses the `RepeatedParamStrategy` that repeats the parameter name with each value (as seen in above examples). There is another strategy called `CommaSeparatedValueStrategy` (see below). You can define your own too.
 
 ```java
 String uri = UriBuilder.fromPath("server")

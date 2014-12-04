@@ -1,10 +1,14 @@
-[detailed description, goals and highlights]
+Requestor is a powerful library for HTTP communication in GWT. Carefully designed to grow safely, it brings many features while expects many other without breaking backwards compatibility. You can rely on it to your next GWT project.
+
+Requestor focuses on HTTP consumption and its management throughout your application.
 
 Design Goals:
 * Fluent API
+  * Fluent APIs improves code's readability and writability and make the programming experience softer.
 * Extensibility
+  * Enable external implementation of underlying services (serialization, communication)
 * Favor good design to magic (code generation)
-* Enable external implementation of underlying services (serialization, communication)
+  * Sometimes code generation make it hard to trace and maintain the code. The recommendation is to try to design a good solution without code generation first.
 
 Summary
 --

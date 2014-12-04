@@ -65,3 +65,5 @@ String uri = UriBuilder.fromPath("server")
 ```
 
 **NOTE:** ***All produced Strings are correctly escaped.***
+
+See more complex cases in [UriBuilder Unit Test](/blob/master/src/test/java/io/reinert/requestor/uri/UriBuilderTest.java)

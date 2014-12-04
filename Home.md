@@ -11,7 +11,7 @@ Summary
 * Getting Started
 * [[The Requestor]]
 * [[Requesting]]
-* URI Building (MultivaluedParamComposition)
+* [[URI Building (Experimental)]]
 * Response Handling (Promise)
   - onDone
   - onFail

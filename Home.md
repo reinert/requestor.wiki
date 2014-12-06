@@ -6,9 +6,9 @@ Design Goals:
 * Fluent API
   * Fluent APIs improves code's readability and writability and make the programming experience softer.
 * Extensibility
-  * Enable external implementation of underlying services (serialization, communication)
+  * Enable external implementation of underlying services (like serialization and communication) and customization of external APIs (e.g. Promises)
 * Favor good design to magic (code generation)
-  * Sometimes code generation make it hard to trace and maintain the code. The recommendation is to try to design a good solution without code generation first.
+  * Sometimes code generation make it hard to trace and maintain the code. The recommendation is to try to design a good solution without code generation at first.
 
 Summary
 --

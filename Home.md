@@ -36,8 +36,7 @@ Summary
   - Retrieving the Raw Payload
 * JSON Auto Serialization
   - POJOs (gwt-jackson)
-  - JavaBean Interfaces (AutoBeans)
-    - Remember about Providers!
+  - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-AutoBeans)
   - Overlays
   - JsInterop
 * Custom Serialization

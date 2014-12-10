@@ -1,0 +1,50 @@
+AutoBeans is a GWT core feature that help us with JSON serialization of Java Bean interfaces. Quoting original documentation:
+
+> The GWT AutoBean framework provides automatically-generated implementations of bean-like interfaces and a low-level serialization mechanism for those interfaces. 
+
+Requestor API provides a nice facility for those using AutoBeans in their backend, or just using Java Bean interfaces as shared code. By annotating interfaces with `@Json`, you can have auto-serialization for these.  Requestor automatically generates serializers and deserializers for `@Json` types. Even better, you can request instances of the interfaces to the Requestor, as it also offers auto-generated Providers for the interfaces.
+
+Note that AutoBean framework does not provide serialization for java classes (concrete or abstract), only interfaces!
+
+### Set-Up
+In order to use the AutoBeans integration you must additionally inherit the `RequestorWithAutoBean` module.
+
+```xml
+<module>
+  ...
+  <!-- inherit some Requestor API impl -->
+  <inherits name="io.reinert.requestor.RequestorByGDeferred"/> 
+  <!-- inherit Requestor-AutoBean integration -->
+  <inherits name="io.reinert.requestor.RequestorWithAutoBean"/>
+  ...
+</module>
+```
+
+### Annotate the Beans
+For each bean you want to transfer through the wire, annotate it with `@Json`.
+
+```java
+@Json
+public interface MyJavaBean {
+    // getters and setters...
+}
+```
+
+### Enjoy it
+Now you can make requests without worrying about writing and registering serializers for your beans.
+
+Get a bean from the server (auto-deserialization): 
+```java
+requestor.request("/myjavabeans/1").get(MyJavaBean.class)...
+```
+
+Send a bean to the server (auto-serialization):
+```java
+requestor.request("/myjavabeans").payload(myJavaBeanInstance).post()...
+```
+
+Additionally you can get a provider of your bean from the requestor.
+```java
+Provider<MyJavaBean> provider = requestor.getProvider(MyJavaBean.class);
+MyJavaBean myJavaBeanInstance = provider.get();
+```

@@ -4,7 +4,7 @@ AutoBeans is a GWT core feature that help us with JSON serialization of Java Bea
 
 Requestor API provides a nice facility for those using AutoBeans in their backend, or just using Java Bean interfaces as shared code. By annotating interfaces with `@Json`, you can have auto-serialization for these.  Requestor automatically generates serializers and deserializers for `@Json` types. Even better, you can request instances of the interfaces to the Requestor, as it also offers auto-generated Providers for the interfaces.
 
-Note that AutoBean framework does not provide serialization for java classes (concrete or abstract), only interfaces!
+*Note that AutoBean framework does not provide serialization for java classes (concrete or abstract), __only interfaces__!* If you're looking for auto-serialization of POJOs, refer to gwt-jackson integration[LINK].
 
 ### Set-Up
 In order to use the AutoBeans integration you must additionally inherit the `RequestorWithAutoBean` module.
@@ -35,16 +35,19 @@ Now you can make requests without worrying about writing and registering seriali
 
 Get a bean from the server (auto-deserialization): 
 ```java
+Requestor requestor = GWT.create(Requestor.class);
 requestor.request("/myjavabeans/1").get(MyJavaBean.class)...
 ```
 
 Send a bean to the server (auto-serialization):
 ```java
+Requestor requestor = GWT.create(Requestor.class);
 requestor.request("/myjavabeans").payload(myJavaBeanInstance).post()...
 ```
 
 Additionally you can get a provider of your bean from the requestor.
 ```java
+Requestor requestor = GWT.create(Requestor.class);
 Provider<MyJavaBean> provider = requestor.getProvider(MyJavaBean.class);
 MyJavaBean myJavaBeanInstance = provider.get();
 ```

@@ -35,7 +35,7 @@ Summary
   - Accessing the HTTP Response
   - Retrieving the Raw Payload
 * JSON Auto Serialization
-  - POJOs (gwt-jackson)
+  - [POJOs (gwt-jackson)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-GwtJackson)
   - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-AutoBeans)
   - Overlays
   - JsInterop

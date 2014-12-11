@@ -1,6 +1,6 @@
 The default implementation of Requestor API is [requestor-gdeferred](/reinert/requestor/tree/master/requestor/impl/requestor-gdeferred). It integrates Requestor with [GDeferred](/reinert/gdeferred).
 
-By dispatching a request, Requestor-GDeferred returns a `RequestPromise`(/reinert/requestor/blob/master/requestor/impl/requestor-gdeferred/src/main/java/io/reinert/requestor/gdeferred/RequestPromise.java) wich exposes the GDeferred Promise API to handle the future result.
+By dispatching a request, Requestor-GDeferred returns a [`RequestPromise`](/reinert/requestor/blob/master/requestor/impl/requestor-gdeferred/src/main/java/io/reinert/requestor/gdeferred/RequestPromise.java) wich exposes the GDeferred Promise API to handle the future result.
 
 ### Dealing with the Promise
 GDeffered gives many options to manipulate the Promise.

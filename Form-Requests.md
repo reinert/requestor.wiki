@@ -1,4 +1,4 @@
-Requestor provides the FormData class for dealing with form requests.
+Requestor provides the `FormData` class for dealing with form requests.
 
 ### Building FormData
 You can create it in two ways:

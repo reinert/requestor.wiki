@@ -18,11 +18,26 @@ Every registration made in the Requestor returns a [HandlerRegistration](http://
 * [**bindProvider**](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/Requestor.html#bindProvider(java.lang.Class, io.reinert.requestor.Provider)) - Register an instance provider of some type which will be available for other components like the [DeserializationContext](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/serialization/DeserializationContext.html).
 
 ### Configurations
-* [**setDefaultMediaType**](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/Requestor.html#setDefaultMediaType(java.lang.String)) - Set the default media-type for the content-type and accept header of every request. The content-type header in a request affects the requestor's serializer matching process. When setting the accept header, you are telling the server to give you back a response with that content-type, which will affect the requestor's deserializer matching process. This property is set to "application/json" by default.
+* [**setDefaultMediaType**](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/Requestor.html#setDefaultMediaType(java.lang.String)) - Set the default media-type for the content-type and accept header of every request. The content-type header in a request affects the requestor's serializer matching process. When setting the accept header, you are telling the server to give you back a response with that content-type, which will affect the requestor's deserializer matching process.
 
-### Default Configurations
-* **Miscellaneous SerDes** - Two miscellaneous serdes are provided by default: VoidSerdes (java type = `Void`; media-type pattern = `*/*`) and TextSerdes (java type = `String`; media-type pattern = `*/*`). 
-* **Json SerDes for Basic Types** - `application/json` serdes for the types `String`, `Boolean`, `Number`, `Integer`, `Double`, `Long`, `Short`, `BigDecimal` and `BigInteger` are also provided. 
-* **Json SerDes Overlay Types** - A special SerDes for the type `JavaScriptObject` is provided, which allows you to serialize and deserialize any overlay type. The serialization and deserialization are delegated to the native json object, so the browser must provide it. The ***deserialization of arrays as List is particularly fast*** because it doesn't iterates over all elements accumulatting in a container. Rather, it wraps the native json array in a [JsArrayList](http://growbit.github.io/turbogwt-core/javadoc/apidocs/org/turbogwt/core/collections/JsArrayList.html) which obeys the `List` contract.
-* **FormData SerDes** - Finally, an `application/x-www-form-urlencoded` serializer for `FormData` is built in the container. There are plans to support `multipart/form-data` and types like `File` and `Blob`!
-* **Content-Type and Accept Headers** - By default, all requests are enhanced with `application/json` Content-Type and Accept headers. You can change it using the method `Requestor#setDefaultMediaType(String)` .
+### Initial Configuration
+You can define how you want the Requestor to be configured by default when getting an instance from `GWT.create(Requestor.class)`. This is possible due to the `RequestorInitializer` interface. It is a simple callback that is instantiated via deferred binding in the Requestor construction. The callback method is `RequestorInitializer#configure(Requestor)` which receives the Requestor being initialized and is able to perform the desired configurations.
+
+```java
+class RequestorInitializerImpl implements RequestorInitializer {
+
+    @Override
+    public void configure(Requestor requestor) {
+        // perform initial configuration
+        requestor.addSerializer(SomeSerializer.getInstance());
+        requestor.setDefaultMediaType("application/json");
+        ...
+    }
+}
+```
+
+Requestor API provides two initializers: `RequestorInitializerClean` and `RequestorInitializerForJson`.
+
+`RequestorInitializerClean` performs the minimal configuration in order to have a Requestor prepared to work. Two simple SerDes are added by default: VoidSerdes (java type = `Void`; media-type pattern = `*/*`) and TextSerdes (java type = `String`; media-type pattern = `*/*`), so you can work with the Void type and String type independent  from the content-type being exchanged.
+
+`RequestorInitializerForJson` configures the Requestor to work with the Json content-type in both sides. Json SerDes (media-type `application/json`) for basic types (String, Boolean, Number, Integer, Double, Long, Short, BigDecimal and BigInteger) are added. Also a SerDes for the type `JavaScriptObject` is provided, which allows you to serialize and deserialize any Overlay Type. Finally, the default media type is set to `application/json` so all requests are enhanced with this Content-Type and Accept headers by default.

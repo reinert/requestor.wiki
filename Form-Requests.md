@@ -1,4 +1,5 @@
-Requestor provides the FormData class for dealing with form requests. There are two ways of creating a FormData:
+Requestor provides the FormData class for dealing with form requests.  
+You can create it in two ways:
 
 Fluently build FormData
 ```java
@@ -6,7 +7,7 @@ FormData data = FormData.builder().append("id", 1).append("name", "John").build(
 requestor.request("/server").payload(data).post()...
 ```
 
-Create a FormData from a FormElement
+Wrap a FormElement into a FormData
 ```java
 FormElement form = Document.get().getElementById("myForm");
 FormData data = FormData.wrap(form);

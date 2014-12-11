@@ -102,3 +102,12 @@ promise.upProgress(new ProgressCallback<RequestProgress>() {
     }
 })
 ```
+
+### Filtering
+// TODO
+
+### Piping
+// TODO
+
+### Racing
+// TODO

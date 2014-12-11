@@ -37,7 +37,7 @@ User Guide
 * JSON Auto Serialization
   - [POJOs (gwt-jackson)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-GwtJackson)
   - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-AutoBeans)
-  - Overlays
+  - Overlay Types
   - JsInterop
 * Custom Serialization
   - Defining a Serializer

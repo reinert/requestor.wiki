@@ -20,11 +20,11 @@ When calling `Requestor#request(String)` you actually receive a [`RequestInvoker
 ### HTTP Dispatch Methods
 In order to dispatch a request, you must call a **dispatch method** - method named similarly to the HTTP Method. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. `RequestInvoker` currently enables you to send the methods *GET*, *POST*, *PUT*, *DELETE*, *HEAD*, *PATCH* and *OPTIONS*.
 
-After calling a dispatch method, the `RequestInvoker` gives you back a [`RequestPromise`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestPromise.html) which will enable you to handle the possible results of the request flexibly. See [Handling Responses with Promises](#) for more details.
+After calling a dispatch method, the `RequestInvoker` gives you back a `Promise` which will enable you to handle the possible results of the request flexibly. The Promise interface returned depends on the Requestor API implementation you are using. Requestor-GDeferred, e.g., returns an own `RequestPromise`(/reinert/requestor/blob/master/requestor/impl/requestor-gdeferred/src/main/java/io/reinert/gdeferred/requestor/RequestPromise.java) exposing GDeferred's Promise API.
 
 Dispatch methods can have up to three overloads:
 
-**1)** `{http-method}()`: The no-arg signature provides a `RequestPromise<Void>`. It's then assumed that no payload will be received in the response.
+**1)** `{http-method}()`: The no-arg signature provides a `Promise<Void>`. It's then assumed that no payload will be received in the response.
 
 ```java
 requestor.request("/server/books/1")
@@ -36,7 +36,7 @@ requestor.request("/server/books/1")
         });
 ```
 
-**2)** `{http-method}(Class<T>)`: The one-arg signature provides a `RequestPromise<T>`. It's expected that a response with a single serialized object T will be received.
+**2)** `{http-method}(Class<T>)`: The one-arg signature provides a `Promise<T>`. It's expected that a response with a single serialized object T will be received.
 
 ```java
 requestor.request("/server/books")
@@ -48,7 +48,7 @@ requestor.request("/server/books")
         });
 ```
 
-**3)** `{http-method}(Class<T>, Class<C>)`: The two-arg signature provides a `RequestPromise<Collection<T>>`, thus expecting a response with a serialized array of T in the payload. The type C is the collection which will hold the elements in the deserialization process.
+**3)** `{http-method}(Class<T>, Class<C>)`: The two-arg signature provides a `Promise<Collection<T>>`, thus expecting a response with a serialized array of T in the payload. The type C is the collection which will hold the elements in the deserialization process.
 
 ```java
 requestor.request("/server/books")
@@ -60,46 +60,10 @@ requestor.request("/server/books")
         });
 ```
 
-In the two-arg overload, the second argument can be any class extending from `Collection`. Notice that this method will always return a `PromiseCallback<Collection<T>>`, regardless of the second class passed. That happens because it's not possible to declare "generics of generics" in Java. However there is a simple solution to improve our programmability...
-
-### Auto-casting collection callbacks
-Two callbacks are provided to help us not perform typecasts all the time: [`ListDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/ListDoneCallback.html) and [`SetDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/SetDoneCallback.html). These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
-
-```java
-// ListDoneCallback - automatically casts Collection<T> to List<T>
-requestor.request("/server/books").get(Book.class, List.class)
-        .done(new ListDoneCallback<Book>() {
-                public void onDone(List<Book> result) {
-                    ...
-                }
-        });
-
-// SetDoneCallback - automatically casts Collection<T> to Set<T>
-requestor.request("/server/books").get(Book.class, Set.class)
-        .done(new SetDoneCallback<Book>() {
-                public void onDone(Set<Book> result) {
-                    ...
-                }
-        });
-
-// You can use them with any Set or List implementations
-requestor.request("/server/books").get(Book.class, LinkedList.class)
-        .done(new ListDoneCallback<Book>() {
-                public void onDone(List<Book> result) {
-                    ...
-                }
-        });
-
-requestor.request("/server/books").get(Book.class, TreeSet.class)
-        .done(new SetDoneCallback<Book>() {
-                public void onDone(Set<Book> result) {
-                    ...
-                }
-        });
-```
+In the two-arg overload, the second argument can be any class extending from `Collection`. Notice that this method will always return a `Promise<Collection<T>>`, regardless of the second class passed. That happens because it's not possible to declare "generics of generics" in Java. 
 
 ### Reusing RequestInvoker instances
-When calling a dispatch method, the RequestInvoker builds a completely new request instance from the request under construction. It means that you can safely reuse a RequestInvoker instance to send several http requests without worrying if it can be modified by later processing (link to Filters and Interceptors).
+When calling a dispatch method, the RequestInvoker builds a completely new request instance from the request under construction. It means that you can safely reuse a RequestInvoker instance to send several http requests without worrying if it can be modified by later processing [LINK TO Filters and Interceptors].
 
 ### Headers
 In order to enhance your request with custom headers, you can resort to the `RequestBuilder#header(String, String)` or the `RequestBuilder#header(Header)` method. Using the [`Header`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/header/Header.html) class is particularly useful as Requestor API offers some [handful implementations](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/header/package-summary.html).

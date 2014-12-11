@@ -20,8 +20,8 @@ promise.done(new DoneCallback<Book>() {
 });
 ```
 
-### Auto-cast collection callbacks
-Two callbacks are provided to help us not perform typecasts all the time: [`ListDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/ListDoneCallback.html) and [`SetDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/SetDoneCallback.html). These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
+##### Note: auto-cast collection callbacks
+When requesting collections of objects, you will receive a `RequestPromise<Collection<T>>` despite of the collection class you passed. That's because Java does not allow "generics of generics". So it can be annoying always having to perform type casts. In order to avoid this, two callbacks are provided to help us not perform typecasts all the time: [`ListDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/ListDoneCallback.html) and [`SetDoneCallback`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/SetDoneCallback.html). These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
 
 ```java
 // ListDoneCallback - automatically casts Collection<T> to List<T>
@@ -56,4 +56,49 @@ requestor.request("/server/books").get(Book.class, TreeSet.class)
         });
 ```
 
+#### #fail
+The `fail` method receives a `FailCallback` which will be triggered if the request could not be sent or if the response was not successful (other status than 2xx). The argument of the callback is a Throwable, which will be any of the `RequestException` childs [LINK]. You can check the instance type of the throwable and execute some logic depending on it.
 
+```java
+promise.fail(new FailCallback<Throwable>() {
+    public void onFail(Throwable error) {
+        if (error instanceof UnsuccessfulResponseException) {
+            UnsuccessfulResponseException e = (UnsuccessfulResponseException) error;
+            Response resp = e.getResponse();
+            // use resp.getStatusCode() or resp.getPayload()...
+        } else if (error instanceof RequestTimeoutException) {
+            // ...
+        } else ...
+    }
+});
+```
+
+#### #progress
+The `progress` method allows you to monitor the progress of the *download*. By passing a `ProgressCallback` you are given a `RequestProgress` and can have access to instantaneous status of the request download. The progress event is fired every 25ms approximately.
+
+```java
+promise.progress(new ProgressCallback<RequestProgress>() {
+    @Override
+    public void onProgress(RequestProgress p) {
+        if (p.isLengthComputable()) {
+            double pctCompleted = p.loaded() / p.total();
+            // Update the progress bar
+        }
+    }
+})
+```
+
+#### #upProgress
+As above, you can monitor the progress of the *upload*. The progress event is fired every 25ms approximately.
+
+```java
+promise.upProgress(new ProgressCallback<RequestProgress>() {
+    @Override
+    public void onProgress(RequestProgress p) {
+        if (p.isLengthComputable()) {
+            double pctCompleted = p.loaded() / p.total();
+            // Update the progress bar
+        }
+    }
+})
+```

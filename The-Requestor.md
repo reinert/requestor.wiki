@@ -40,4 +40,32 @@ Requestor API provides two initializers: `RequestorInitializerClean` and `Reques
 
 `RequestorInitializerClean` performs the minimal configuration in order to have a Requestor prepared to work. Two simple SerDes are added by default: VoidSerdes (java type = `Void`; media-type pattern = `*/*`) and TextSerdes (java type = `String`; media-type pattern = `*/*`), so you can work with the Void type and String type independent  from the content-type being exchanged.
 
-`RequestorInitializerForJson` configures the Requestor to work with the Json content-type in both sides. Json SerDes (media-type `application/json`) for basic types (String, Boolean, Number, Integer, Double, Long, Short, BigDecimal and BigInteger) are added. Also a SerDes for the type `JavaScriptObject` is provided, which allows you to serialize and deserialize any Overlay Type. Finally, the default media type is set to `application/json` so all requests are enhanced with this Content-Type and Accept headers by default.
+`RequestorInitializerForJson` in addition to the clean settings, configures the Requestor to work with the Json content-type in both sides. SerDes with media-type pattern `application/json` for basic Java types (String, Boolean, Number, Integer, Double, Long, Short, BigDecimal and BigInteger) are added. Also a SerDes for the type `JavaScriptObject` is provided, which allows you to serialize and deserialize any Overlay Type. Finally, the default media type is set to `application/json` so all requests are enhanced with this Content-Type and Accept header by default.
+
+Requestor API sets the default initializer to `RequestorInitializerForJson`.
+
+### Customize Initial Configuration
+If you want to configure the Requestor in a custom way, you can define your own initializer and then set it via deferred binding.
+
+First create the initializer.
+```java
+class MyRequestorInitializer implements RequestorInitializer {
+
+    @Override
+    public void configure(Requestor requestor) {
+        // perform custom configuration
+        ...
+    }
+}
+```
+
+Hereafter, set it in your module descriptor.
+```xml
+<module>
+  ...
+  <replace-with class="my.domain.MyRequestorInitializer">
+    <when-type-is class="io.reinert.requestor.RequestorInitializer"/>
+  </replace-with>
+  ...
+</module>
+```

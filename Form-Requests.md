@@ -24,7 +24,7 @@ It has the limitation of not serializing Blobs, Files or ArrayBuffers.
 This serializer automatically set the content-type header to `application/x-www-form-urlencoded`.
 
 The second relies on native FormData object, thus supporting complex multipart form data, including Files/Blobs/AraryBuffers.  
-Note, however, that native FormData object is only supported by IE10. So if you aim to support IE9 and below, you must use `FormDataSerializerUrlEncoded`.
+Note, however, that native FormData object is only supported by IE10. So if you aim to support IE9 and below, you must use `FormDataSerializerUrlEncoded`.  
 This serializer automatically set the content-type header to `multipart/form-data`.
 
 Requestor API is configured with `FormDataSerializerNative` by default. If you need to use `FormDataSerializerUrlEncoded` instead, then add the following snippet to your module descriptor:

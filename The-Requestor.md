@@ -59,7 +59,7 @@ class MyRequestorInitializer implements RequestorInitializer {
 }
 ```
 
-Then, set it in your module descriptor.
+Then, bind it in your module descriptor.
 ```xml
 <module>
   ...

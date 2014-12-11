@@ -10,7 +10,7 @@ Design Goals:
 * Favor good design to magic (code generation)
   * Sometimes code generation make it hard to trace and maintain the code. The recommendation is to try to design a good solution without code generation at first.
 
-Technical Note
+Important Note
 --
 Requestor is *primarily* an **API**. The Requestor API contains the core components closely related to HTTP management and communication. It does not provide more general features like promises or auto serialization. These issues were left to the implementations to handle. 
 
@@ -24,20 +24,14 @@ User Guide
 * [[The Requestor]]
 * [[Requesting]]
 * [[URI Building (Experimental)]]
-* Response Handling (Promise)
-  - onDone
-  - onFail
-  - onProgress
-  - onAlways
-  - Filtering Result
-  - Piping Result
-  - Deferring Multiple Requests
-  - Accessing the HTTP Response
-  - Retrieving the Raw Payload
+* [[Promises with GDeferred]]
+* Retrieving Special Types
+  - Response
+  - Payload
 * JSON Auto Serialization
   - [POJOs (gwt-jackson)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-GwtJackson)
   - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-AutoBeans)
-  - Overlay Types
+  - Overlay Types (TurboGWT)
   - JsInterop
 * Custom Serialization
   - Defining a Serializer

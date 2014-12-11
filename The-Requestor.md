@@ -45,7 +45,7 @@ Requestor API provides two initializers: `RequestorInitializerClean` and `Reques
 Requestor API sets the default initializer to `RequestorInitializerForJson`.
 
 ### Customize Initial Configuration
-If you want to configure the Requestor in a custom way, you can define your own initializer and then set it via deferred binding.
+If you want to configure the Requestor in a custom way, you can define your own initializer and set it via deferred binding.
 
 First create the initializer.
 ```java
@@ -59,7 +59,7 @@ class MyRequestorInitializer implements RequestorInitializer {
 }
 ```
 
-Hereafter, set it in your module descriptor.
+Then, set it in your module descriptor.
 ```xml
 <module>
   ...

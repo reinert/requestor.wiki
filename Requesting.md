@@ -8,8 +8,6 @@ requestor.request("url")
         .accept("application/json")
         .header("Cache-Control", "no-cache")
         .timeout(500)
-        .user("bob")
-        .password("v1rUs")
         .payload(new Object())
         .post()
         ...
@@ -72,9 +70,6 @@ In order to enhance your request with custom headers, you can resort to the `Req
 
 ###  Timeout
 By calling `RequestBuilder#timeout` you can set the max time *in milliseconds* to wait the request to respond. If the request exceeds this time, then the fail callbacks will be fired with a [`RequestTimeoutException`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestTimeoutException.html). You can only set positive values for timeout. The default value is Zero, which means there is no timeout. Negative values are disregarded.
-
-### Basic Authentication
-Requestor API enables you to easily perform HTTP Basic Authentication in your requests. You shoud just provide the correct credentials in `RequestBuilder#user` and `RequestBuilder#password`.
 
 ### Payload (the HTTP Body)
 Filling out a request with body content was carefully designed to be simple and powerful. Requestor has an underlying serialization mecanism that facilitates the request construction. 

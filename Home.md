@@ -12,13 +12,13 @@ Design Goals:
 
 Important Note
 --
-Requestor is *primarily* an **API**. The Requestor API contains the core components closely related to HTTP management and communication. It does not provide more general features like promises or auto serialization. These issues were left to the implementations to handle. 
+Requestor is *primarily* an **API**. The Requestor API contains the core components closely related to HTTP management and communication. It does not provide more general features like promises or auto serialization. These issues were left to implementations/extensions to handle. 
 
 In order to make it fully workable, an implementation is required to integrate a Promise library with the Requestor API. This is the only requirement for implementing it. What is really awesome, is that Requestor does not forces any implementation to follow a particular Promise API. The implementation is free to decide whether it will follow the default Promise interface provided by Requestor or expose one of your own. [LINK FOR TECHNICAL DETAILS]
 
 Obviously, the Requestor project brings a default implementation for the API and some extensions with nice features like POJO JSON Auto-Serialization (powered by [gwt-jackson](https://github.com/nmorel/gwt-jackson)) and and fast deserialization of Overlay Types (powered by [TurboGWT](https://github.com/growbit/turbogwt)).
 
-User Guide
+Topics
 --
 * Getting Started
 * [[The Requestor]]

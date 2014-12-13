@@ -5,7 +5,7 @@ In order to obtain an instance of Requestor, you must resort to deferred binding
 Requestor requestor = GWT.create(Requestor.class);
 ```
 
-Requestor is an expensive object, so you should use it as a singleton.
+Because Requestor is a manageable container and a expensive object you should use it as a singleton.
 
 ### Registrations
 * [**addRequestFilter**](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/Requestor.html#addRequestFilter(io.reinert.requestor.RequestFilter)) - Register a RequestFilter to enhance all outgoing requests from this Requestor. You could, e.g., add an authentication header in every request automatically.

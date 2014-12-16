@@ -1,0 +1,65 @@
+# Add the required dependencies to your project
+
+The jars are available at maven central. If you are not a maven user you can download the jars here, otherwise import the following dependencies to your POM.
+
+```xml
+    <dependencies>
+      <dependency>
+        <groupId>io.reinert.gdeferred</groupId>
+        <artifactId>gdeferred</artifactId>
+        <version>0.9.0</version>
+      </dependency>
+      <dependency>
+        <groupId>io.reinert.requestor.impl</groupId>
+        <artifactId>requestor-gdeferred</artifactId>
+        <version>0.1.0</version>
+      </dependency>
+      <dependency>
+        <groupId>io.reinert.requestor.core</groupId>
+        <artifactId>requestor-api</artifactId>
+        <version>0.1.0</version>
+      </dependency>
+      <dependency>
+        <groupId>io.reinert.requestor.core</groupId>
+        <artifactId>requestor-annotations</artifactId>
+        <version>0.1.0</version>
+      </dependency>
+      
+      ... other dependencies including gwt
+
+    <dependencies>
+```
+
+**NOTE:** Requestor's jars must precede GWT's.
+
+# Import the required modules in your GWT module descriptor
+
+```xml
+<module>
+  ...
+  <inherits name="io.reinert.requestor.RequestorApi"/>
+  <inherits name="io.reinert.requestor.RequestorByGDeferred"/>
+  ...
+</module>
+```
+
+# Get a instance of Requestor
+
+Use this single instance over all your application.
+
+```java
+Requestor requestor = GWT.create(Requestor.class);
+```
+
+# Make a request
+
+```java
+requestor.request("http://httpbin.org/get")
+        .get(JavaScriptObject.class)
+        .done(new DoneCallback(JavaScriptObject json) {
+            // Do something with json
+        });
+        
+```
+
+Now you are ready to go.

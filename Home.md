@@ -28,6 +28,7 @@ Topics
 * Retrieving Special Types
   - Response
   - Payload
+  - Headers
 * JSON Auto Serialization
   - [POJOs (gwt-jackson)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-GwtJackson)
   - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-AutoBeans)
@@ -44,11 +45,14 @@ Topics
   - Binding Abstract Types to Impls (check instanceof in de/serialization)
   - Multi-Content Serialization per Type
 * [[Form Requests]]
+* Authentication
+  - Basic
+  - CORS with Cookies
 * Advanced Headers
-* Filters and Interceptors
-  - Filters
-  - Interceptors
-  - Processing Cycle 
+* Request Processing
+  - [[Filter]]
+  - [[Intercept]]
+  - [[Processing Cycle]]
 * Upload
   - Uploading Files
   - Monitoring Upload Progress

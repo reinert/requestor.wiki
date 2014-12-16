@@ -26,8 +26,8 @@ The jars are available at maven central. If you are not a maven user you can dow
         <artifactId>requestor-annotations</artifactId>
         <version>0.1.0</version>
       </dependency>  
-      ... other dependencies including gwt
-    <dependencies>
+      <!-- other dependencies including gwt -->
+    </dependencies>
     ...
   </project>
 ```

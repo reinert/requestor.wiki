@@ -1,4 +1,4 @@
-# Add the required dependencies to your project
+1. Add the required dependencies to your project
 
 The jars are available at maven central. If you are not a maven user you can download the jars here, otherwise import the following dependencies to your POM.
 
@@ -32,7 +32,7 @@ The jars are available at maven central. If you are not a maven user you can dow
 
 **NOTE:** Requestor's jars must precede GWT's.
 
-# Import the required modules in your GWT module descriptor
+2. Import the required modules in your GWT module descriptor
 
 ```xml
 <module>
@@ -43,7 +43,7 @@ The jars are available at maven central. If you are not a maven user you can dow
 </module>
 ```
 
-# Get a instance of Requestor
+3. Get an instance of Requestor
 
 Use this single instance over all your application.
 
@@ -51,7 +51,7 @@ Use this single instance over all your application.
 Requestor requestor = GWT.create(Requestor.class);
 ```
 
-# Make a request
+4. Make a request
 
 ```java
 requestor.request("http://httpbin.org/get")

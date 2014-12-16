@@ -3,6 +3,8 @@
 The jars are available at maven central. If you are not a maven user you can download the jars here, otherwise import the following dependencies to your POM.
 
 ```xml
+  <project>
+    ...
     <dependencies>
       <dependency>
         <groupId>io.reinert.gdeferred</groupId>
@@ -23,11 +25,11 @@ The jars are available at maven central. If you are not a maven user you can dow
         <groupId>io.reinert.requestor.core</groupId>
         <artifactId>requestor-annotations</artifactId>
         <version>0.1.0</version>
-      </dependency>
-      
+      </dependency>  
       ... other dependencies including gwt
-
     <dependencies>
+    ...
+  </project>
 ```
 
 **NOTE:** Requestor's jars must precede GWT's.
@@ -37,7 +39,6 @@ The jars are available at maven central. If you are not a maven user you can dow
 ```xml
 <module>
   ...
-  <inherits name="io.reinert.requestor.RequestorApi"/>
   <inherits name="io.reinert.requestor.RequestorByGDeferred"/>
   ...
 </module>

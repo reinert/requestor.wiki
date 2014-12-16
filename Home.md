@@ -20,7 +20,7 @@ Obviously, the Requestor project brings a default implementation for the API and
 
 Topics
 --
-* Getting Started
+* [[Getting Started]]
 * [[The Requestor]]
 * [[Requesting]]
 * [[URI Building (Experimental)]]

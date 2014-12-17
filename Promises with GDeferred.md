@@ -25,7 +25,7 @@ When requesting collections of objects, you will receive a `RequestPromise<Colle
 
 ```java
 // ListDoneCallback - automatically casts Collection<T> to List<T>
-requestor.request("/server/books").get(Book.class, List.class)
+requestor.req("/server/books").get(Book.class, List.class)
         .done(new ListDoneCallback<Book>() {
                 public void onDone(List<Book> result) {
                     ...
@@ -33,7 +33,7 @@ requestor.request("/server/books").get(Book.class, List.class)
         });
 
 // SetDoneCallback - automatically casts Collection<T> to Set<T>
-requestor.request("/server/books").get(Book.class, Set.class)
+requestor.req("/server/books").get(Book.class, Set.class)
         .done(new SetDoneCallback<Book>() {
                 public void onDone(Set<Book> result) {
                     ...
@@ -41,14 +41,14 @@ requestor.request("/server/books").get(Book.class, Set.class)
         });
 
 // You can use them with any Set or List implementations
-requestor.request("/server/books").get(Book.class, LinkedList.class)
+requestor.req("/server/books").get(Book.class, LinkedList.class)
         .done(new ListDoneCallback<Book>() {
                 public void onDone(List<Book> result) {
                     ...
                 }
         });
 
-requestor.request("/server/books").get(Book.class, TreeSet.class)
+requestor.req("/server/books").get(Book.class, TreeSet.class)
         .done(new SetDoneCallback<Book>() {
                 public void onDone(Set<Book> result) {
                     ...

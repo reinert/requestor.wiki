@@ -20,6 +20,20 @@ POJO auto-serialization is provided by requestor-gwtjackson extesion. So you fir
 </dependencies>
 ```
 
+Moreover, the `requestor-annotations` dependency is required for the project containing the POJOs (which should be the shared).
+
+```xml
+<dependencies>
+  ...
+  <dependency>
+    <groupId>io.reinert.requestor.core</groupId>
+    <artifactId>requestor-annotations</artifactId>
+    <version>${requestor.version}</version>
+  <dependency>
+  ...
+</dependencies>
+```
+
 Then inherit the `RequestorWithGwtJackson` GWT module:
 
 ```xml

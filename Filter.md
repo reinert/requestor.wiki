@@ -7,7 +7,7 @@ ResponseFilters enhance the response as soon they are received (before any other
 ```java
 requestor.addRequestFilter(new RequestFilter() {
     public void filter(RequestFilterContext request) {
-        // do something with request
+        // Do something with request
     }
 });
 ```
@@ -16,7 +16,6 @@ requestor.addRequestFilter(new RequestFilter() {
 
 ```java
 requestor.addResponseFilter(new ResponseFilter() {
-    @Override
     public void filter(Request request, ResponseFilterContext response) {
         // Check some data of the request and/or modify the response
     }

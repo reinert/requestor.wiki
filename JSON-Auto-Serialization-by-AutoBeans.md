@@ -8,7 +8,21 @@ Requestor API provides a nice facility for those using AutoBeans in their backen
 If you're looking for auto-serialization of POJOs, refer to gwt-jackson integration[LINK].
 
 ### Set-Up
-In order to use the AutoBeans integration you must additionally inherit the `RequestorWithAutoBean` module.
+In order to use the AutoBeans integration you must import the `requestor-annotations` dependency for the project containing the POJOs (usually where your shared code is located).
+
+```xml
+<dependencies>
+  ...
+  <dependency>
+    <groupId>io.reinert.requestor.core</groupId>
+    <artifactId>requestor-annotations</artifactId>
+    <version>${requestor.version}</version>
+  <dependency>
+  ...
+</dependencies>
+```
+
+In your GWT module descriptor, inherit the `RequestorWithAutoBean` module.
 
 ```xml
 <module>

@@ -3,7 +3,8 @@ One of the goals of Requestor is to provide a Fluent-Style API benefiting us wit
 [`RequestBuilder`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestBuilder.html) interface is designed to be fluent and reusable. You can sweetly construct your request through chaining methods:
 
 ```java
-requestor.request("url")
+Requestor r = ...
+r.req("url")
         .contentType("application/json")
         .accept("application/json")
         .header("Cache-Control", "no-cache")
@@ -25,7 +26,7 @@ Dispatch methods can have up to three overloads:
 **1)** `{http-method}()`: The no-arg signature provides a `Promise<Void>`. It's then assumed that no payload will be received in the response.
 
 ```java
-requestor.request("/server/books/1")
+r.req("/server/books/1")
         .delete(); //here delete has no args
         .done(new DoneCallback<Void>() {
             public void onDone(Void result) {
@@ -37,7 +38,7 @@ requestor.request("/server/books/1")
 **2)** `{http-method}(Class<T>)`: The one-arg signature provides a `Promise<T>`. It's expected that a response with a single serialized object T will be received.
 
 ```java
-requestor.request("/server/books")
+r.req("/server/books")
         .post(Book.class); //here post has one class arg
         .done(new DoneCallback<Book>() {
             public void onDone(Book result) {
@@ -49,7 +50,7 @@ requestor.request("/server/books")
 **3)** `{http-method}(Class<T>, Class<C>)`: The two-arg signature provides a `Promise<Collection<T>>`, thus expecting a response with a serialized array of T in the payload. The type C is the collection which will hold the elements in the deserialization process.
 
 ```java
-requestor.request("/server/books")
+r.req("/server/books")
         .get(Book.class, Collection.class); //get has two class args
         .done(new DoneCallback<Collection<Book>>() {
             public void onDone(Collection<Book> result) {

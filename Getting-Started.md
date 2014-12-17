@@ -57,8 +57,10 @@ Requestor requestor = GWT.create(Requestor.class);
 ```java
 requestor.request("http://httpbin.org/get")
         .get(JavaScriptObject.class)
-        .done(new DoneCallback(JavaScriptObject json) {
-            // Do something with json
+        .done(new DoneCallback<JavaScriptObject>() {
+            public void onDone(JavaScriptObject result) {
+                // do something with result
+            }
         });
         
 ```

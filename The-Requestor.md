@@ -44,7 +44,7 @@ Requestor API provides two initializers: `RequestorInitializerClean` and `Reques
 
 `RequestorInitializerForJson` in addition to the clean settings, configures the Requestor to work with the Json content-type in both sides. SerDes with media-type pattern `application/json` for basic Java types (String, Boolean, Number, Integer, Double, Long, Short, BigDecimal and BigInteger) are added. Also a SerDes for the type `JavaScriptObject` is provided, which allows you to serialize and deserialize any Overlay Type. Finally, the default media type is set to `application/json` so all requests are enhanced with this Content-Type and Accept header by default.
 
-Requestor API sets the default initializer to `RequestorInitializerForJson`.
+Requestor API sets the default initializer to `RequestorInitializerClean`. On the other hand, if you are using Requestor with AutoBeans, then the default initializer is set to `RequestorInitializerForJson`. You should always check which initializer is configured by the module you are inheriting.
 
 ### Customize Initial Configuration
 If you want to configure the Requestor in a custom way, you can define your own initializer and set it via deferred binding.

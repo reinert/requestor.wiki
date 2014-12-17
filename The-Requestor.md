@@ -2,7 +2,7 @@ Requestor is the main class for using Requestor API. It acts as a manageable con
 
 In order to obtain an instance of Requestor, you must resort to deferred binding:
 ```java
-Requestor requestor = GWT.create(Requestor.class);
+Requestor r = GWT.create(Requestor.class);
 ```
 
 Because Requestor is a manageable container and a expensive object you should use it as a singleton.

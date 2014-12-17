@@ -5,15 +5,17 @@ You can create it in two ways:
 
 Fluently build FormData
 ```java
+Requestor r = ...
 FormData data = FormData.builder().append("id", 1).append("name", "John").build();
-requestor.request("/server").payload(data).post()...
+r.req("/server").payload(data).post()...
 ```
 
 Wrap a FormElement into a FormData
 ```java
+Requestor r = ...
 FormElement form = Document.get().getElementById("myForm");
 FormData data = FormData.wrap(form);
-requestor.request("/server").payload(data).post()...
+r.req("/server").payload(data).post()...
 ```
 
 ### Configuring the Serializer

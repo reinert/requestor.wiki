@@ -14,7 +14,7 @@ r.req("url")
         ...
 ```
 
-When calling `Requestor#request(String)` you actually receive a [`RequestInvoker`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestInvoker.html) which is a `RequestBuilder` but with additional dispatching capabilities.
+When calling `Requestor#req(String)` you actually receive a [`RequestInvoker`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestInvoker.html) which is a `RequestBuilder` but with additional dispatching capabilities.
 
 ### HTTP Dispatch Methods
 In order to dispatch a request, you must call a **dispatch method** - method named similarly to the HTTP Method. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. `RequestInvoker` currently enables you to send the methods *GET*, *POST*, *PUT*, *DELETE*, *HEAD*, *PATCH* and *OPTIONS*.

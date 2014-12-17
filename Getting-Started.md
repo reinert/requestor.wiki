@@ -49,13 +49,13 @@ The jars are available at maven central. If you are not a maven user you can dow
 Use this single instance over all your application.
 
 ```java
-Requestor requestor = GWT.create(Requestor.class);
+Requestor r = GWT.create(Requestor.class);
 ```
 
 ### Make a request
 
 ```java
-requestor.request("http://httpbin.org/get")
+r.req("http://httpbin.org/get")
         .get(JavaScriptObject.class)
         .done(new DoneCallback<JavaScriptObject>() {
             public void onDone(JavaScriptObject result) {

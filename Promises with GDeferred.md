@@ -73,6 +73,22 @@ promise.fail(new FailCallback<Throwable>() {
 });
 ```
 
+#### #always
+The callbacks registered in `always` are executed every time a promise is resolved (either successfuly or with error). This method expects an `AlwaysCallback` which give us access to both resolved result or failure.
+
+```java
+RequestPromise<Book> promise = ...
+promise.always(new AlwaysCallback<Book>() {
+    public void onAlways(State state, Book result, Throwable error) {
+        if (state == State.RESOLVED) {
+            // do something with result
+        } else {
+            // do something with error
+        }
+    }
+});
+```
+
 #### #progress
 The `progress` method allows you to monitor the progress of the *download*. By passing a `ProgressCallback` you are given a `RequestProgress` and can have access to instantaneous status of the request download. The progress event is fired every 25ms approximately.
 

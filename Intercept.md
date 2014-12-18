@@ -1,4 +1,4 @@
-Interceptors are part of the [processing cycle]] of requests and responses and can modify their payloads.
+Interceptors are part of the [[processing cycle]] of requests and responses and can modify their payloads.
 RequestInterceptors are triggered immediately before already serialized requests are sent to server.
 ResponseInterceptors are triggered when the responses arrive, soon after the filters.
 Interceptors affect only serialized requests and responses.

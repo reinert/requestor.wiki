@@ -1,3 +1,7 @@
+## TODO
+
+### Resources for writing
+
 See:
 #### https://github.com/miguelgrinberg/REST-auth
 Once the token expires it cannot be used anymore and the client needs to request a new one. Note that in this last example the password is arbitrarily set to x, since the password isn't used for token authentication.

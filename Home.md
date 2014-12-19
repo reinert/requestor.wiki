@@ -45,9 +45,10 @@ Topics
   - Binding Abstract Types to Impls (check instanceof in de/serialization)
   - Multi-Content Serialization per Type
 * [[Form Requests]]
-* Authentication
-  - Basic
-  - CORS with Cookies
+* [[Authentication]]
+  - [Basic](/reinert/requestor/wiki/Authentication#basic)
+  - [CORS with Cookies](/reinert/requestor/wiki/Authentication#cors-with-cookies)
+  - [Custom Authentication](/reinert/requestor/wiki/Authentication#custom-authentication)
 * Advanced Headers
 * Request Processing
   - [[Filter]]

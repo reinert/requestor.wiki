@@ -37,12 +37,12 @@ In order to download a file from the server you must specify the responseType of
 
 ```java
 Requestor r = ...
-RequestPromise<JavaScriptObject> p = r.req("/url")
+RequestPromise<Payload> p = r.req("/url")
         .responseType(ResponseType.BLOB)
-        .get(JavaScriptObject.class)
-        .done(new DoneCallback<JavaScriptObject>() {
-            public void onDone(JavaScriptObject result) {
-                // do something with result
+        .get(Payload.class)
+        .done(new DoneCallback<Payload>() {
+            public void onDone(Payload result) {
+                JavaScriptObject blob = payload.isJavaScriptObject()
             }
         });
 ```

@@ -46,7 +46,7 @@ r.req("/url")
 
 ### Headers
 
-Retrieving onlye the headers of the response is simple.
+Retrieving only the headers of the response is simple.
 
 ```java
 Requestor r = ...

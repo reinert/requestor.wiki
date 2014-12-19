@@ -4,7 +4,7 @@ One of the goals of Requestor is to provide a Fluent-Style API benefiting us wit
 
 ```java
 Requestor r = ...
-r.req("url")
+r.req("/url")
         .contentType("application/json")
         .accept("application/json")
         .header("Cache-Control", "no-cache")

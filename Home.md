@@ -25,10 +25,10 @@ Topics
 * [[Requesting]]
 * [[URI Building (Experimental)]]
 * [[Promises with GDeferred]]
-* Retrieving Special Types
-  - Response
-  - Payload
-  - Headers
+* [[Retrieving Special Types]]
+  - [Response](reinert/requestor/wiki/Retrieving-Special-Types#response)
+  - [Payload](reinert/requestor/wiki/Retrieving-Special-Types#payload)
+  - [Headers](reinert/requestor/wiki/Retrieving-Special-Types#headers)
 * JSON Auto Serialization
   - [POJOs (gwt-jackson)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-GwtJackson)
   - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-AutoBeans)

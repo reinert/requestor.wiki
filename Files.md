@@ -47,6 +47,8 @@ RequestPromise<Payload> p = r.req("/url")
         });
 ```
 
+> When asking for a `Payload` object in the request, you retrieve the raw payload, instead of a deserialized one. [See more details](/reinert/requestor/wiki/Retrieving-Special-Types#payload).
+
 It is possible to monitor the download progress.
 
 ```java

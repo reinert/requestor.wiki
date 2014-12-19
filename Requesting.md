@@ -27,7 +27,7 @@ Dispatch methods can have up to three overloads:
 
 ```java
 r.req("/server/books/1")
-        .delete(); //here delete has no args
+        .delete() //here delete has no args
         .done(new DoneCallback<Void>() {
             public void onDone(Void result) {
                 ...
@@ -39,7 +39,7 @@ r.req("/server/books/1")
 
 ```java
 r.req("/server/books")
-        .post(Book.class); //here post has one class arg
+        .post(Book.class) //here post has one class arg
         .done(new DoneCallback<Book>() {
             public void onDone(Book result) {
                 ...
@@ -51,7 +51,7 @@ r.req("/server/books")
 
 ```java
 r.req("/server/books")
-        .get(Book.class, Collection.class); //get has two class args
+        .get(Book.class, Collection.class) //get has two class args
         .done(new DoneCallback<Collection<Book>>() {
             public void onDone(Collection<Book> result) {
                 ...

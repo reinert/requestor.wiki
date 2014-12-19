@@ -54,9 +54,9 @@ Topics
   - [[Filter]]
   - [[Intercept]]
   - [[Processing Cycle]]
-* Upload
-  - Uploading Files
-  - Monitoring Upload Progress
+* [[Files]]
+  - [Upload](/reinert/requestor/wiki/Files#upload)
+  - [Download](/reinert/requestor/wiki/Files#download)
 * Customizing Dispatch Implementation
   - RequestDispatcher
 * Tutorials

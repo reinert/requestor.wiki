@@ -1,4 +1,4 @@
-HTML5 support manipulating Files and Blobs. It is increasingly common to use files in web applications. Requestor allows the upload and download of the JavaScript types Files, Blobs and ArrayBuffers. 
+HTML5 support manipulating Files and Blobs. It is increasingly common to use files in web applications. Requestor allows the upload and download of the JavaScript types File, Blob and ArrayBuffer.
 
 > This document considers you are using the GDeferred impl of Requestor.
 

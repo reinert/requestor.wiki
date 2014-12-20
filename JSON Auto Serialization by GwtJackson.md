@@ -51,6 +51,7 @@ Then inherit the `RequestorWithGwtJackson` GWT module:
   ...
 </module>
 ```
+
 Now you're ready to go.
 
 ### Annotate the POJOs

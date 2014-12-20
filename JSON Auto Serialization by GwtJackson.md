@@ -12,6 +12,11 @@ POJO auto-serialization is provided by requestor-gwtjackson extesion. So you fir
 <dependencies>
   ...
   <dependency>
+    <groupId>com.github.nmorel.gwtjackson</groupId>
+    <artifactId>gwt-jackson</artifactId>
+    <version>${gwtjackson.version}</version>
+  </dependency>
+  <dependency>
     <groupId>io.reinert.requestor.ext</groupId>
     <artifactId>requestor-gwtjackson</artifactId>
     <version>${requestor.version}</version>

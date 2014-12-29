@@ -20,7 +20,7 @@ promise.done(new DoneCallback<Book>() {
 });
 ```
 
-##### Note: auto-cast collection callbacks
+##### Auto-cast collection callbacks
 When requesting collections of objects, you will receive a `RequestPromise<Collection<T>>` despite of the collection class you passed. That's because Java does not allow "generics of generics". So it can be annoying always having to perform type casts. In order to avoid this, two callbacks are provided to help us not perform typecasts all the time: `ListDoneCallback` and `SetDoneCallback`. These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
 
 ```java
@@ -51,6 +51,20 @@ requestor.req("/server/books").get(Book.class, LinkedList.class)
 requestor.req("/server/books").get(Book.class, TreeSet.class)
         .done(new SetDoneCallback<Book>() {
                 public void onDone(Set<Book> result) {
+                    ...
+                }
+        });
+```
+
+##### Retrieving the whole Response
+Instead of getting only the payload `T`, it's possible to get the actual `Response<T>`. It is useful when you want to access the Headers of the response, or the Http Status Code. To get the response you can implement the overload `DoneCallback#onDone(Response<T>)` of io.reinert.requestor.gdeferred.DoneCallback.
+
+requestor.req("/server/books/1").get(Book.class)
+        .done(new DoneCallback<Book>() {
+                public void onDone(Response<Book> response) {
+                    int statusCode = response.getStatusCode();
+                    String contentType = response.getHeader("Content-Type");
+                    Book book = response.getPayload();
                     ...
                 }
         });

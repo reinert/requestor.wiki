@@ -59,6 +59,7 @@ requestor.req("/server/books").get(Book.class, TreeSet.class)
 ##### Retrieving the whole Response
 Instead of getting only the payload `T`, it's possible to get the actual `Response<T>`. It is useful when you want to access the Headers of the response, or the Http Status Code. To get the response you can implement the overload `DoneCallback#onDone(Response<T>)` of io.reinert.requestor.gdeferred.DoneCallback.
 
+```java
 requestor.req("/server/books/1").get(Book.class)
         .done(new DoneCallback<Book>() {
                 public void onDone(Response<Book> response) {

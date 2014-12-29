@@ -21,7 +21,7 @@ In order to send a request, you must call a **http send method** - method named 
 
 After calling a send method, the `RequestSender` gives you back a `Promise` which will enable you to handle the possible results of the request flexibly. The Promise interface returned depends on the Requestor API implementation you are using. Requestor-GDeferred, e.g., returns an own [`RequestPromise`] exposing GDeferred's Promise API.
 
-Send methods can have up to three overloads:
+Http Send Methods can have up to three overloads:
 
 **1)** `{http-method}()`: The no-arg signature provides a `Promise<Void>`. It's then assumed that no payload will be received in the response.
 

@@ -71,6 +71,8 @@ requestor.req("/server/books/1").get(Book.class)
         });
 ```
 
+*Note: Auto-casting collection callbacks do not support this overload. Instead use Done\<Collection\<T\>\>.*
+
 #### #fail
 The `fail` method receives a `FailCallback` which will be triggered if the request could not be sent or if the response was not successful (other status than 2xx). The argument of the callback is a Throwable, which will be any of the `RequestException` childs [LINK]. You can check the instance type of the throwable and execute some logic depending on it.
 

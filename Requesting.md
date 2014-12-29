@@ -1,6 +1,6 @@
 One of the goals of Requestor is to provide a Fluent-Style API benefiting us with a better programming experience and more readable codes.
 
-[`RequestBuilder`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestBuilder.html) interface is designed to be fluent and reusable. You can sweetly construct your request through chaining methods:
+[`RequestBuilder`] interface is designed to be fluent and reusable. You can sweetly construct your request through chaining methods:
 
 ```java
 Requestor r = ...
@@ -14,12 +14,12 @@ r.req("/url")
         ...
 ```
 
-When calling `Requestor#req(String)` you actually receive a [`RequestInvoker`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestInvoker.html) which is a `RequestBuilder` but with additional dispatching capabilities.
+When calling `Requestor#req(String)` you actually receive a [`RequestSender`] which is a `RequestBuilder` but with additional dispatching capabilities.
 
-### HTTP Dispatch Methods
-In order to dispatch a request, you must call a **dispatch method** - method named similarly to the HTTP Method. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. `RequestInvoker` currently enables you to send the methods *GET*, *POST*, *PUT*, *DELETE*, *HEAD*, *PATCH* and *OPTIONS*.
+### HTTP Send Methods
+In order to send a request, you must call a **http send method** - method named similarly to the HTTP Method. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. The available HTTP Methods are: *GET*, *POST*, *PUT*, *DELETE*, *HEAD*, *PATCH* and *OPTIONS*.
 
-After calling a dispatch method, the `RequestInvoker` gives you back a `Promise` which will enable you to handle the possible results of the request flexibly. The Promise interface returned depends on the Requestor API implementation you are using. Requestor-GDeferred, e.g., returns an own `RequestPromise`(/reinert/requestor/blob/master/requestor/impl/requestor-gdeferred/src/main/java/io/reinert/gdeferred/requestor/RequestPromise.java) exposing GDeferred's Promise API.
+After calling a dispatch method, the `RequestInvoker` gives you back a `Promise` which will enable you to handle the possible results of the request flexibly. The Promise interface returned depends on the Requestor API implementation you are using. Requestor-GDeferred, e.g., returns an own [`RequestPromise`] exposing only GDeferred's Promise API.
 
 Dispatch methods can have up to three overloads:
 
@@ -61,20 +61,20 @@ r.req("/server/books")
 
 In the two-arg overload, the second argument can be any class extending from `Collection`. Notice that this method will always return a `Promise<Collection<T>>`, regardless of the second class passed. That happens because it's not possible to declare "generics of generics" in Java. 
 
-### Reusing RequestInvoker instances
-When calling a dispatch method, the RequestInvoker builds a completely new request instance from the request under construction. It means that you can safely reuse a RequestInvoker instance to send several http requests without worrying if it can be modified by later processing [LINK TO Filters and Interceptors].
+### Reusing RequestSender instances
+When calling a dispatch method, the RequestSender builds a completely new request instance from the request under construction. It means that you can safely reuse a RequestSender instance to send several http requests without worrying if it can be modified by [later processing].
 
 ### Headers
-In order to enhance your request with custom headers, you can resort to the `RequestBuilder#header(String, String)` or the `RequestBuilder#header(Header)` method. Using the [`Header`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/header/Header.html) class is particularly useful as Requestor API offers some [handful implementations](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/header/package-summary.html).
+In order to enhance your request with custom headers, you can resort to the `RequestBuilder#header(String, String)` or the `RequestBuilder#header(Header)` method. Using the [`Header`] class is particularly useful as Requestor API offers some [handful implementations](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/header/package-summary.html).
 
 `RequestBuilder#contentType` and RequestBuilder#accept` are shortcuts to setting Content-Type and Accept headers respectively.
 
 ###  Timeout
-By calling `RequestBuilder#timeout` you can set the max time *in milliseconds* to wait the request to respond. If the request exceeds this time, then the fail callbacks will be fired with a [`RequestTimeoutException`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/RequestTimeoutException.html). You can only set positive values for timeout. The default value is Zero, which means there is no timeout. Negative values are disregarded.
+By calling `RequestBuilder#timeout` you can set the max time *in milliseconds* to wait the request to respond. If the request exceeds this time, then the fail callbacks will be fired with a [`RequestTimeoutException`]. You can only set positive values for timeout. The default value is Zero, which means there is no timeout. Negative values are disregarded.
 
 ### Payload (the HTTP Body)
 Filling out a request with body content was carefully designed to be simple and powerful. Requestor has an underlying serialization mecanism that facilitates the request construction. 
 
-RequestBuilder's contract flexibly allows you to put any object in the `RequestBuilder#payload` method. After dispatching the request, the serialization of this payload will be delegated to the [`SerializationEngine`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/SerializationEngine.html). It will find the best suited serializer by matching both java type (class of the instance) and media-type (request's content-type header) with registered serializers. After finding the serializer, the payload is serialized and the request proceeds in the dispatching process. If no serializer was found, then a `SerializationException` is thrown indicating the class and media-type required for serialization. The exception is thrown because the nonexistence of a required serializer is an unacceptable error in your software.
+RequestBuilder's contract flexibly allows you to put any object in the `RequestBuilder#payload` method. After dispatching the request, the serialization of this payload will be delegated to the [`SerializationEngine`]. It will find the best suited serializer by matching both java type (class of the instance) and media-type (request's content-type header) with registered serializers. After finding the serializer, the payload is serialized and the request proceeds in the dispatching process. If no serializer was found, then a `SerializationException` is thrown indicating the class and media-type required for serialization. The exception is thrown because the nonexistence of a required serializer is an unacceptable error in your software.
 
-It's possible though to skip serialization process. In order to do it, you must give a [`Payload`](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/Payload.html) instance to the request. The Payload is faced as a serialized object in Requestor API, and it can be both a String or a JavaScriptObject (a Blob, File, BufferedArray, or even a Json). You may find it useful when uploading files (link to Upload).
+It's possible though to skip serialization process. In order to do it, you must give a [`Payload`] instance to the request. The Payload is faced as a serialized object in Requestor API, and it can be both a String or a JavaScriptObject (a Blob, File, BufferedArray, or even a Json). You may find it useful when uploading files (link to Upload).

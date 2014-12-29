@@ -19,7 +19,7 @@ When calling `Requestor#req(String)` you actually receive a [`RequestSender`] wh
 ### HTTP Send Methods
 In order to send a request, you must call a **http send method** - method named similarly to the HTTP Method. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. The available HTTP Methods are: *GET*, *POST*, *PUT*, *DELETE*, *HEAD*, *PATCH* and *OPTIONS*.
 
-After calling a dispatch method, the `RequestInvoker` gives you back a `Promise` which will enable you to handle the possible results of the request flexibly. The Promise interface returned depends on the Requestor API implementation you are using. Requestor-GDeferred, e.g., returns an own [`RequestPromise`] exposing only GDeferred's Promise API.
+After calling a dispatch method, the `RequestSender` gives you back a `Promise` which will enable you to handle the possible results of the request flexibly. The Promise interface returned depends on the Requestor API implementation you are using. Requestor-GDeferred, e.g., returns an own [`RequestPromise`] exposing GDeferred's Promise API.
 
 Dispatch methods can have up to three overloads:
 

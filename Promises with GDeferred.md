@@ -21,7 +21,7 @@ promise.done(new DoneCallback<Book>() {
 ```
 
 ##### Auto-cast collection callbacks
-When requesting collections of objects, you will receive a `RequestPromise<Collection<T>>` despite of the collection class you passed. That's because Java doesn't allows "generics of generics". So it can be annoying always having to perform type casts. In order to avoid this, two callbacks are provided to help us not perform typecasts all the time: `ListDoneCallback` and `SetDoneCallback`. These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
+When requesting collections of objects, you will receive a `RequestPromise<Collection<T>>` despite of the collection class you passed. That's because Java doesn't allow "generics of generics". So it can be annoying always having to perform type casts. In order to avoid this, two callbacks are provided to help us not perform typecasts all the time: `ListDoneCallback` and `SetDoneCallback`. These two callbacks automatically casts the `Collection<T>` result to `List<T>` or `Set<T>`. Consider the following examples:
 
 ```java
 // ListDoneCallback - automatically casts Collection<T> to List<T>

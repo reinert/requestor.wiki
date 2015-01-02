@@ -12,7 +12,7 @@ Design Goals:
 
 Important Note
 --
-Requestor is *primarily* an **API**. The Requestor API contains the core components closely related to HTTP management and communication. It does not provide more general features like promises or auto serialization. These issues were left to implementations/extensions to handle. 
+Requestor is *primarily* a **HTTP Client API**. The Requestor API contains the core components closely related to HTTP management and communication. It does not provide more general features like promises or auto serialization. These issues were left to implementations/extensions to handle. 
 
 In order to make it fully workable, an implementation is required to integrate a Promise library with the Requestor API. This is the only requirement for implementing it. What is really awesome, is that Requestor does not forces any implementation to follow a particular Promise API. The implementation is free to decide whether it will follow the default Promise interface provided by Requestor or expose one of your own. [LINK FOR TECHNICAL DETAILS]
 

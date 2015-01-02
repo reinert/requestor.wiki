@@ -8,7 +8,7 @@ Requestor API provides a nice facility for those using AutoBeans in their backen
 If you're looking for auto-serialization of POJOs, refer to [gwt-jackson integration](/reinert/requestor/wiki/JSON-Auto-Serialization-by-GwtJackson).
 
 ### Set-Up
-In order to use the AutoBeans integration you must import the `requestor-annotations` dependency for the project containing the POJOs (usually where your shared code is located).
+In order to use the AutoBeans integration you must import the `requestor-annotations` dependency for the project containing the JavaBean interfaces (usually where your shared code is located).
 
 ```xml
 <dependencies>

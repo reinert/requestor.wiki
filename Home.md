@@ -30,9 +30,9 @@ Topics
   - [Payload](reinert/requestor/wiki/Retrieving-Special-Types#payload)
   - [Headers](reinert/requestor/wiki/Retrieving-Special-Types#headers)
 * JSON Auto Serialization
-  - [POJOs (gwt-jackson)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-GwtJackson)
-  - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JSON-Auto-Serialization-by-AutoBeans)
-  - [[Overlay Types (TurboGWT)]]
+  - [POJOs (gwt-jackson)](/reinert/requestor/wiki/POJO-JSON-Serialization)
+  - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/Java-Bean-Interface-JSON-Serialization)
+  - [[Overlay Types Serialization]]
   - JsInterop
 * Custom Serialization
   - Defining a Serializer

@@ -7,22 +7,22 @@
   - [Response](reinert/requestor/wiki/Retrieving-Special-Types#response)
   - [Payload](reinert/requestor/wiki/Retrieving-Special-Types#payload)
   - [Headers](reinert/requestor/wiki/Retrieving-Special-Types#headers)
-* Serialization
-  * JSON Serialization
-    - [POJOs (gwt-jackson)](/reinert/requestor/wiki/POJO-JSON-Serialization)
-    - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JavaBean-Interface-JSON-Serialization)
-    - [[Overlay Types Serialization]]
-    - JsInterop
-  * Custom Serialization
-    - Defining a Serializer
-    - Defining a Deserializer
-    - Defining a SerDes
-    - JSON
-      - JsonSerdes
-      - JsonObjectSerdes
-  * Matching Process
-    - Media Types
-    - Java Types
+
+* JSON Serialization
+  - [POJOs (gwt-jackson)](/reinert/requestor/wiki/POJO-JSON-Serialization)
+  - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JavaBean-Interface-JSON-Serialization)
+  - [[Overlay Types Serialization]]
+  - JsInterop
+* Custom Serialization
+ - Defining a Serializer
+  - Defining a Deserializer
+  - Defining a SerDes
+  - JSON
+    - JsonSerdes
+    - JsonObjectSerdes
+* Serialization Matching Process
+  - Media Types
+  - Java Types
 * [[Form Requests]]
 * [[Authentication]]
   - [Basic](/reinert/requestor/wiki/Authentication#basic)

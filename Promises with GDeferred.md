@@ -7,6 +7,7 @@ GDeffered gives many options to manipulate the Promise.
 You can register many different callbacks to handle the possible outcomes.
 The methods are all chainable, so you can register one callback after another fluently.
 The following is a list of the register methods.
+GDeferred has default callbacks for the methods, but Requestor-GDeferred has its own extensions with more features. It's recommended the use of the callbacks located in `io.reinert.requestor.gdeferred` package.
 
 #### #done
 The `done` method expects a `DoneCallback` to receive the result. The callbacks registered in this method will only be triggered if the response is received and successful (status 2xx).

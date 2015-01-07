@@ -35,5 +35,5 @@
 * [[Files]]
   - [Upload](/reinert/requestor/wiki/Files#upload)
   - [Download](/reinert/requestor/wiki/Files#download)
-* Request Dispatcher Customization
+* Customize Request Dispatching
 * Tutorials

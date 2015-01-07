@@ -114,7 +114,7 @@ promise.progress(new ProgressCallback() {
     @Override
     public void onProgress(RequestProgress p) {
         if (p.isLengthComputable()) {
-            double pctCompleted = p.loaded() / p.total();
+            double pctCompleted = (p.loaded() / p.total()) * 100;
             // Update the progress bar
         }
     }
@@ -129,7 +129,7 @@ promise.upProgress(new ProgressCallback() {
     @Override
     public void onProgress(RequestProgress p) {
         if (p.isLengthComputable()) {
-            double pctCompleted = p.loaded() / p.total();
+            double pctCompleted = p.getCompletedFraction(100); // equivalent to above
             // Update the progress bar
         }
     }

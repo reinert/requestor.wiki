@@ -61,15 +61,15 @@ r.req("/server/books")
 
 In the two-arg overload, the second argument can be any class extending from `Collection`. Notice that this method will always return a `Promise<Collection<T>>`, regardless of the second class passed. That happens because it's not possible to declare "generics of generics" in Java. 
 
-### Reusing RequestSender instances
-When calling a dispatch method, the RequestSender builds a completely new request instance from the request under construction. It means that you can safely reuse a RequestSender instance to send several http requests without worrying if it can be modified by [later processing].
+### Reusing Request Builders
+When calling a dispatch method, the RequestSender builds a completely new request instance from the request under construction. It means that you can safely reuse a RequestSender instance to send several http requests without worrying if it can be modified by [later processing](https://github.com/reinert/requestor/wiki/Processing-Cycle).
 
 ### Headers
 In order to enhance your request with custom headers, you can resort to the `RequestBuilder#header(String, String)` or the `RequestBuilder#header(Header)` method. Using the [`Header`] class is particularly useful as Requestor API offers some [handful implementations](http://reinert.github.io/requestor/javadoc/apidocs/io/reinert/requestor/header/package-summary.html).
 
 `RequestBuilder#contentType` and RequestBuilder#accept` are shortcuts to setting Content-Type and Accept headers respectively.
 
-###  Timeout
+### Timeout
 By calling `RequestBuilder#timeout` you can set the max time *in milliseconds* to wait the request to respond. If the request exceeds this time, then the fail callbacks will be fired with a [`RequestTimeoutException`]. You can only set positive values for timeout. The default value is Zero, which means there is no timeout. Negative values are disregarded.
 
 ### Payload (the HTTP Body)
@@ -77,4 +77,4 @@ Filling out a request with body content was carefully designed to be simple and 
 
 RequestBuilder's contract flexibly allows you to put any object in the `RequestBuilder#payload` method. After dispatching the request, the serialization of this payload will be delegated to the [`SerializationEngine`]. It will find the best suited serializer by matching both java type (class of the instance) and media-type (request's content-type header) with registered serializers. After finding the serializer, the payload is serialized and the request proceeds in the dispatching process. If no serializer was found, then a `SerializationException` is thrown indicating the class and media-type required for serialization. The exception is thrown because the nonexistence of a required serializer is an unacceptable error in your software.
 
-It's possible though to skip serialization process. In order to do it, you must give a [`Payload`] instance to the request. The Payload is faced as a serialized object in Requestor API, and it can be both a String or a JavaScriptObject (a Blob, File, BufferedArray, or even a Json). You may find it useful when uploading files (link to Upload).
+It's possible though to skip serialization process. In order to do it, you must give a [`Payload`] instance to the request. The Payload is faced as a serialized object in Requestor API, and it can be both a String or a JavaScriptObject (a Blob, File, BufferedArray, or even a Json or Xml Document). You may find it useful when [uploading files](https://github.com/reinert/requestor/wiki/Files#upload).

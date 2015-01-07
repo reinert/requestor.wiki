@@ -77,7 +77,7 @@ requestor.req("/server/books/1").get(Book.class)
 The `fail` method receives a `FailCallback` which will be triggered if the request could not be sent or if the response was not successful (other status than 2xx). The argument of the callback is a Throwable, which will be any of the `RequestException` childs [LINK]. You can check the instance type of the throwable and execute some logic depending on it.
 
 ```java
-promise.fail(new FailCallback<Throwable>() {
+promise.fail(new FailCallback() {
     public void onFail(Throwable error) {
         if (error instanceof UnsuccessfulResponseException) {
             UnsuccessfulResponseException e = (UnsuccessfulResponseException) error;
@@ -110,7 +110,7 @@ promise.always(new AlwaysCallback<Book>() {
 The `progress` method allows you to monitor the progress of the *download*. By passing a `ProgressCallback` you are given a `RequestProgress` and can have access to instantaneous status of the request download. The progress event is fired every 25ms approximately.
 
 ```java
-promise.progress(new ProgressCallback<RequestProgress>() {
+promise.progress(new ProgressCallback() {
     @Override
     public void onProgress(RequestProgress p) {
         if (p.isLengthComputable()) {
@@ -125,7 +125,7 @@ promise.progress(new ProgressCallback<RequestProgress>() {
 As above, you can monitor the progress of the *upload*. The progress event is fired every 25ms approximately.
 
 ```java
-promise.upProgress(new ProgressCallback<RequestProgress>() {
+promise.upProgress(new ProgressCallback() {
     @Override
     public void onProgress(RequestProgress p) {
         if (p.isLengthComputable()) {

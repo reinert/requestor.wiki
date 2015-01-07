@@ -1,6 +1,6 @@
 # Authentication
 
-Authentication is a common need for API consumers. We are often asked to provide authentication credentials to consume web services. Requestor provides some authentication mechanisms by default and easily allows the implementation of custom authentications.
+Authentication is a common need for API consumers. We are often asked to provide credentials for accessing web services. Requestor provides some authentication mechanisms by default and easily allows the implementation of custom ones.
 
 ## Basic
 

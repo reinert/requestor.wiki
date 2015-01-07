@@ -7,7 +7,6 @@
   - [Response](reinert/requestor/wiki/Retrieving-Special-Types#response)
   - [Payload](reinert/requestor/wiki/Retrieving-Special-Types#payload)
   - [Headers](reinert/requestor/wiki/Retrieving-Special-Types#headers)
-
 * JSON Serialization
   - [POJOs (gwt-jackson)](/reinert/requestor/wiki/POJO-JSON-Serialization)
   - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JavaBean-Interface-JSON-Serialization)

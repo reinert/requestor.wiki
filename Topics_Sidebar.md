@@ -5,12 +5,12 @@
 * [[URI Building (Experimental)]]
 * [[Promises with GDeferred]]
 * [[Retrieving Special Types]]
-  - [Response](reinert/requestor/wiki/Retrieving-Special-Types#response)
-  - [Payload](reinert/requestor/wiki/Retrieving-Special-Types#payload)
-  - [Headers](reinert/requestor/wiki/Retrieving-Special-Types#headers)
+  - [Response](Retrieving-Special-Types#response)
+  - [Payload](Retrieving-Special-Types#payload)
+  - [Headers](Retrieving-Special-Types#headers)
 * JSON Serialization
-  - [POJOs (gwt-jackson)](/reinert/requestor/wiki/POJO-JSON-Serialization)
-  - [JavaBean Interfaces (AutoBeans)](/reinert/requestor/wiki/JavaBean-Interface-JSON-Serialization)
+  - [POJOs (gwt-jackson)](POJO-JSON-Serialization)
+  - [JavaBean Interfaces (AutoBeans)](JavaBean-Interface-JSON-Serialization)
   - [[Overlay Types Serialization]]
   - JsInterop
 * Custom Serialization
@@ -25,16 +25,16 @@
   - Java Types
 * [[Form Requests]]
 * [[Authentication]]
-  - [Basic](/reinert/requestor/wiki/Authentication#basic)
-  - [CORS with Cookies](/reinert/requestor/wiki/Authentication#cors-with-cookies)
-  - [Custom Authentication](/reinert/requestor/wiki/Authentication#custom-authentication)
+  - [Basic](Authentication#basic)
+  - [CORS with Cookies](Authentication#cors-with-cookies)
+  - [Custom Authentication](Authentication#custom-authentication)
 * Advanced Headers
 * Request Processing
   - [[Filter]]
   - [[Intercept]]
   - [[Processing Cycle]]
 * [[Files]]
-  - [Upload](/reinert/requestor/wiki/Files#upload)
-  - [Download](/reinert/requestor/wiki/Files#download)
+  - [Upload](Files#upload)
+  - [Download](Files#download)
 * Request Dispatching Customization
 * Tutorials

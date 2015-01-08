@@ -1,7 +1,7 @@
 Serializers and Deserializers are selected according to two variables: a class instance, denoted by the term handledType, and a mediaType string. The former represents the Java Type the (de)serializer handle, and the latter, the Media Type of the raw data being transferred.
 
 ### Media Type
-When defining a Serializer, one must implement the `#mediaType` method. It returns a string array. These strings are patterns of media types that the (de)serializer understand. By patterns, it's meant that not necessarily full media types must be informed. Instead, wildcards (\*) are acceptable to cover a wider range of media types with only one string. E.g., if one want to support any media type which the sub-type is json, she could return the pattern `*/json`. The only requirement is that the string must follow the template "{word}/{word}", in which each word can have one or more wildcards.
+When defining a Serializer, one must implement the `#mediaType` method. It returns a string array. These strings are patterns of media types that the (de)serializer understand. By patterns, it's meant that not necessarily full media types must be informed. Instead, wildcards (\*) are acceptable to cover a wider range of media types with only one string. E.g., if one want to support any media type which the sub-type is json, she could return the pattern "\*/json". The only requirement is that the string must follow the template "{word}/{word}", in which each word can have one or more wildcards.
 
 ### Java Type (Handled Type)
 Another required definition by Serializers and Deserializers is the `#handledType`, which is a method that returns a Class instance. This must be the class of the Java Type the (de)serializer handle. 

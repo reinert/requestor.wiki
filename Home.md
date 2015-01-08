@@ -41,9 +41,11 @@ Topics
   - JSON
     - JsonSerdes
     - JsonObjectSerdes
-* Serialization Matching Process
-  - Media Types
-  - Java Types
+* [[Serialization Matching Process]]
+  - [Media Type](Serialization-Matching-Process#media-type)
+  - [Java Type](Serialization-Matching-Process#java-type-handled-type)
+  - [Sub-Types](Serialization-Matching-Process#sub-types)
+  - [The Matching Process](Serialization-Matching-Process#the-matching-process)
 * [[Form Requests]]
 * [[Authentication]]
   - [Basic](Authentication#basic)

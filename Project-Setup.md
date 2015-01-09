@@ -27,7 +27,7 @@ Setting up the IDE
 --
 IDEs normally make our life easier when it comes to developing big softwares. Due to a classpath tricky existent in the Requestor project, your IDE may be confused when recognizing the requestor-showcase submodule. 
 
-To get it working correctly in IntelliJ IDEA you must set requestor-showcase's dependency on requestor-api to the generated jar, located in the requestor-api/target folder. Follow these steps:
+To get it working correctly you must set requestor-showcase's dependency on requestor-api to the generated jar, located in the requestor-api/target folder. Follow these steps: (the steps are for the IntelliJ IDEA IDE but it should be similar to any other)
 
 1. Open requestor-showcase module settings (click over it and press F4)
 2. Go to "Dependencies" tab

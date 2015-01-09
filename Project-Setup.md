@@ -29,18 +29,13 @@ IDEs normally make our life easier when it comes to developing big softwares. Du
 
 First of all, import the project to your IDE as a maven project. If you don't know how to do this, check your IDE's documentation.
 
-To get it working correctly you must set requestor-showcase's dependency on requestor-api to the generated jar, located in the requestor-api/target folder. Follow these steps: (the steps are for the IntelliJ IDEA IDE but it should be similar to any other)
+To get it working correctly you must set requestor-showcase's dependency on requestor-api to the generated jar, located in the requestor/core/requestor-api/target folder. Follow these steps: (the steps are for the IntelliJ IDEA IDE but it should be similar to any other)
 
 1. Open requestor-showcase module settings (click over it and press F4)
 2. Go to "Dependencies" tab
 3. Remove **requestor-api** dependency
 4. At the upper right, click in the green plus icon to add a new dependency
 5. Choose the option "jar or folder"
-6. Go to the requestor-api/target directory and select the requestor-api-{version}.jar
+6. Go to the requestor/requestor/core/requestor-api/target directory and select the requestor-api-{version}.jar
 
-Now your project is correctly set up in your IDE and you can proceed to code and make contributions. Welcome!
-
-
-
-
-
+Now your project is correctly set up and you can proceed to [run the showcase](Run-Showcase).

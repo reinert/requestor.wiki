@@ -18,7 +18,7 @@ In order to make it fully workable, an implementation is required to integrate a
 
 Obviously, the Requestor project brings a default implementation for the API and some extensions with nice features like POJO JSON Auto-Serialization (powered by [gwt-jackson](https://github.com/nmorel/gwt-jackson)) and and fast deserialization of Overlay Types (powered by [TurboGWT](https://github.com/growbit/turbogwt)).
 
-Topics
+User Guide
 --
 * [[Getting Started]]
 * [[The Requestor]]
@@ -64,3 +64,7 @@ Topics
   - General Recommendations
   - Handling Token Authentication in REST APIs
   - Offline-First Apps with Requestor
+
+Dev Guide
+--
+Project Setup

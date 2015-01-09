@@ -7,7 +7,7 @@ Requestor API provides a nice facility for those using AutoBeans in their backen
 *Note that AutoBean framework does not provide serialization for java classes (concrete or abstract), __only interfaces__!*  
 If you're looking for auto-serialization of POJOs, refer to [gwt-jackson integration](/reinert/requestor/wiki/JSON-Auto-Serialization-by-GwtJackson).
 
-### Set-Up
+### Set up
 In order to use the AutoBeans integration you must import the `requestor-annotations` dependency for the project containing the JavaBean interfaces (usually where your shared code is located).
 
 ```xml
@@ -60,9 +60,17 @@ Requestor requestor = GWT.create(Requestor.class);
 requestor.request("/myjavabeans").payload(myJavaBeanInstance).post()...
 ```
 
-Additionally you can get a provider of your bean from the requestor.
+### Getting instances of the interfaces
+
+Requestor has a great integration to the AutoBean framework, providing even the creation of instances of the annotated types. This feature prevents you to declare a factory interface (required by AutoBeans) to obtain instances of the interfaces.
+
+To get an instance of an annotated interface, just call `Requestor#getInstance`.
 ```java
-Requestor requestor = GWT.create(Requestor.class);
+MyJavaBean myInstance = requestor.getInstance(MyJavaBean.class);
+```
+
+Requestor has underlying providers for each instance. So, optionally, you can get a provider of the type to later get instances of it.
+```java
 Provider<MyJavaBean> provider = requestor.getProvider(MyJavaBean.class);
-MyJavaBean myJavaBeanInstance = provider.get();
+MyJavaBean myInstance = provider.get();
 ```

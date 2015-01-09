@@ -4,9 +4,9 @@ A common need for web developers is to serialize and deserialize POJOs to JSON. 
 
 Enabling auto-serialization of your POJOs is as easy as annotating them with `@Json`.
 
-### Set-up
+### Set up
 
-POJO auto-serialization is provided by requestor-gwtjackson extesion. So you first must ensure the jar is in your project dependencies. For maven users just add the depedency to the POM as follows:
+POJO auto-serialization is provided by requestor-gwtjackson extension. So you first must ensure the jar is in your project dependencies. For maven users just add the depedency to the POM as follows:
 
 ```xml
 <dependencies>

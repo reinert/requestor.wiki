@@ -1,4 +1,4 @@
-After [setting up the project](Project Setup) in your local machine, running the showcase sample is damn simple.
+After [setting up the project](Project-Setup) in your local machine, running the showcase sample is damn simple.
 
 Enter the examples/requestor-showcase folder and run the gwt:run maven goal.
 ```shell

@@ -62,7 +62,7 @@ requestor.request("/myjavabeans").payload(myJavaBeanInstance).post()...
 
 ### Getting instances of the interfaces
 
-Requestor has a great integration to the AutoBean framework, providing even the creation of instances of the annotated types. This feature prevents you to declare a factory interface (required by AutoBeans) to obtain instances of the interfaces.
+Requestor has a great integration to the AutoBean framework, providing even the creation of instances of the annotated types. This feature prevents you to declare a factory interface (required by AutoBeans) to obtain them.
 
 To get an instance of an annotated interface, just call `Requestor#getInstance`.
 ```java

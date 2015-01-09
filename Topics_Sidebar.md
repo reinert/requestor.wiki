@@ -3,8 +3,8 @@
 * [[Getting Started]]
 * [[The Requestor]]
 * [[Requesting]]
-* [[URI Building (Experimental)]]
 * [[Promises with GDeferred]]
+* [[URI Building (Experimental)]]
 * [[Retrieving Special Types]]
   - [Response](Retrieving-Special-Types#response)
   - [Payload](Retrieving-Special-Types#payload)

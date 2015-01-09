@@ -67,4 +67,4 @@ User Guide
 
 Dev Guide
 --
-Project Setup
+* Project Setup

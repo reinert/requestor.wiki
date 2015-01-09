@@ -25,7 +25,9 @@ After the maven installation finishes, you'll have your local repository complet
 
 Setting up the IDE
 --
-IDEs normally make our life easier when it comes to developing big softwares. Due to a classpath tricky existent in the Requestor project, your IDE may be confused when recognizing the requestor-showcase submodule. 
+IDEs normally make our life easier when it comes to developing big softwares. Due to a classpath tricky existent in the Requestor project, your IDE may be confused when recognizing the requestor-showcase submodule.
+
+First of all, import the project to your IDE as a maven project. If you don't know how to do this, check your IDE's documentation.
 
 To get it working correctly you must set requestor-showcase's dependency on requestor-api to the generated jar, located in the requestor-api/target folder. Follow these steps: (the steps are for the IntelliJ IDEA IDE but it should be similar to any other)
 

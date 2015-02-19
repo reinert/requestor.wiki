@@ -4,7 +4,8 @@
 * [[The Requestor]]
 * [[Requesting]]
 * [[Promises with GDeferred]]
-* [[URI Building (Experimental)]]
+* [[URI Building]]
+* [[URI Parsing]]
 * [[Retrieving Special Types]]
   - [Response](Retrieving-Special-Types#response)
   - [Payload](Retrieving-Special-Types#payload)
@@ -29,8 +30,9 @@
 * [[Form Requests]]
 * [[Authentication]]
   - [Basic](Authentication#basic)
+  - [Digest](Authentication#digest)
   - [CORS with Cookies](Authentication#cors-with-cookies)
-  - [Custom Authentication](Authentication#custom-authentication)
+  - [Custom](Authentication#custom)
 * Advanced Headers
 * Request Processing
   - [[Filter]]

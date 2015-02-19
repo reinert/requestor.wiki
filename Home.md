@@ -53,7 +53,7 @@ User Guide
   - [Digest](Authentication#digest)
   - [CORS with Cookies](Authentication#cors-with-cookies)
   - [Custom](Authentication#custom)
-* Advanced Headers
+* [[Headers API]]
 * Request Processing
   - [[Filter]]
   - [[Intercept]]

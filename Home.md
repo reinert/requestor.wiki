@@ -14,7 +14,7 @@ Important Note
 --
 Requestor is *primarily* a **HTTP Client API**. The Requestor API contains the core components closely related to HTTP management and communication. It does not provide more general features like promises or auto serialization. These issues were left to implementations/extensions to handle. 
 
-In order to make it fully workable, an implementation is required to integrate a Promise library with the Requestor API. This is the only requirement for implementing it. What is really awesome, is that Requestor does not forces any implementation to follow a particular Promise API. The implementation is free to decide whether it will follow the default Promise interface provided by Requestor or expose one of your own. [LINK FOR TECHNICAL DETAILS]
+In order to make it fully workable, an implementation is required to integrate a Promise library with the Requestor API. This is the only requirement for implementing it. What is really awesome, is that Requestor does not forces any implementation to follow a particular Promise API. The implementation is free to decide whether it will follow the default Promise interface provided by Requestor or expose one of your own.
 
 Obviously, the Requestor project brings a default implementation for the API and some extensions with nice features like POJO JSON Auto-Serialization (powered by [gwt-jackson](https://github.com/nmorel/gwt-jackson)) and and fast deserialization of Overlay Types (powered by [TurboGWT](https://github.com/growbit/turbogwt)).
 
@@ -24,7 +24,8 @@ User Guide
 * [[The Requestor]]
 * [[Requesting]]
 * [[Promises with GDeferred]]
-* [[URI Building (Experimental)]]
+* [[URI Building]]
+* [[URI Parsing]]
 * [[Retrieving Special Types]]
   - [Response](Retrieving-Special-Types#response)
   - [Payload](Retrieving-Special-Types#payload)
@@ -49,8 +50,9 @@ User Guide
 * [[Form Requests]]
 * [[Authentication]]
   - [Basic](Authentication#basic)
+  - [Digest](Authentication#digest)
   - [CORS with Cookies](Authentication#cors-with-cookies)
-  - [Custom Authentication](Authentication#custom-authentication)
+  - [Custom](Authentication#custom)
 * Advanced Headers
 * Request Processing
   - [[Filter]]
@@ -69,3 +71,4 @@ Dev Guide
 --
 * [[Project Setup]]
 * [[Run Showcase]]
+* Creating a Requestor Implementation

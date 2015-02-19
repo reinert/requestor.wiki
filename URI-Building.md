@@ -3,7 +3,7 @@ Requestor API provides a UriBuilder to make it easy to build target URIs. Althou
 ### Fluent Building
 
 ```java
-String uri = UriBuilder.newInstance()
+Uri uri = UriBuilder.newInstance()
         .scheme("http")
         .user("user")
         .password("pwd")
@@ -12,7 +12,9 @@ String uri = UriBuilder.newInstance()
         .path("server")
         .segment("resource")
         .fragment("first")
-        .build().toString();
+        .build();
+
+uri.toString(); // Uri#toString generates a correctly escaped uri string
 
 // Produces "http://user:pwd@host:8888/server/resource#first"
 ```
@@ -20,7 +22,7 @@ String uri = UriBuilder.newInstance()
 ### Query Parameters
 
 ```java
-String uri = UriBuilder.fromPath("server")
+UriBuilder.fromPath("server")
         .segment("resource")
         .queryParam("fieldA", "stringValue")
         .queryParam("fieldB", 1, 2, 3)
@@ -45,23 +47,10 @@ String uri = UriBuilder.fromPath("server")
 ### Template Parameters
 
 ```java
-String uri = UriBuilder.fromPath("server/{res}/{id}")
+UriBuilder.fromPath("server/{res}/{id}")
         .build("resource", 1).toString();
 
 // Produces "/server/resource/1"
-```
-
-### Multivalued Parameters Composition Strategy
-
-Requestor API provides an abstraction called `MultivaluedParamComposition` that enables you to define how you want multivalued parameters to be composed. By default UriBuilder uses the `RepeatedParamStrategy` that repeats the parameter name with each value (as seen in above examples). There is another strategy called `CommaSeparatedValueStrategy` (see below). You can define your own too.
-
-```java
-String uri = UriBuilder.fromPath("server")
-        .multivaluedParamComposition(MultivaluedParamComposition.COMMA_SEPARATED_VALUE)
-        .queryParam("fieldB", 1, 2, 3)
-        .build().toString();
-
-// Produces "/server/?fieldB=1,2,3"
 ```
 
 **NOTE:** ***All produced Strings are correctly escaped.***

@@ -13,11 +13,29 @@ Requestor r = ...
 r.req("/url").auth(new BasicAuth("user", "passwd"))...
 ```
 
-Optionally, you can set the `withCredentials` property to `true`.
+If you're using CORS and need to persist cookies, then you must set the optional `withCredentials` boolean argument to `true`.
 
 ```java
 Requestor r = ...
 r.req("/url").auth(new BasicAuth("user", "passwd", true))...
+```
+
+## Digest
+
+[HTTP Digest Auth](http://en.wikipedia.org/wiki/Digest_access_authentication) is another popular method of authentication. It is safer than Basic Auth but requires an additional round-trip.
+
+Fortunately, Requestor encapsulates all the complexity for us, leaving us to only inform username and password for authenticating.
+
+```java
+Requestor r = ...
+r.req("/url").auth(new DigestAuth("user", "passwd"))...
+```
+
+Similarly to BasicAuth, if you're making CORS requests and need to persist cookies, then you must set the `withCredentials` argument to `true`.
+
+```java
+Requestor r = ...
+r.req("/url").auth(new DigestAuth("user", "passwd", true))...
 ```
 
 ## CORS with Cookies
@@ -30,7 +48,7 @@ Requestor r = ...
 r.req("/url").auth(new CorsAuth())...
 ```
 
-## Custom Authentication
+## Custom
 
 It is very easy to create a custom authentication in the Requestor API. To do this, just implement the `Authentication` interface which has only one method: `#authenticate(RequestOrder)`.
 

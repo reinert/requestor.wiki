@@ -25,8 +25,13 @@ The jars are available at maven central. If you are not a maven user you can dow
         <groupId>io.reinert.requestor.core</groupId>
         <artifactId>requestor-annotations</artifactId>
         <version>0.2.0</version>
-      </dependency>  
+      </dependency>
       <!-- other dependencies including gwt -->
+      <dependency>
+        <groupId>com.google.gwt</groupId>
+        <artifactId>gwt-user</artifactId>
+        <version>2.7.0</version>
+      </dependency>
     </dependencies>
     ...
   </project>

@@ -14,17 +14,17 @@ The jars are available at maven central. If you are not a maven user you can dow
       <dependency>
         <groupId>io.reinert.requestor.impl</groupId>
         <artifactId>requestor-gdeferred</artifactId>
-        <version>0.1.0</version>
+        <version>0.2.0</version>
       </dependency>
       <dependency>
         <groupId>io.reinert.requestor.core</groupId>
         <artifactId>requestor-api</artifactId>
-        <version>0.1.0</version>
+        <version>0.2.0</version>
       </dependency>
       <dependency>
         <groupId>io.reinert.requestor.core</groupId>
         <artifactId>requestor-annotations</artifactId>
-        <version>0.1.0</version>
+        <version>0.2.0</version>
       </dependency>  
       <!-- other dependencies including gwt -->
     </dependencies>

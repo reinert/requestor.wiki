@@ -29,11 +29,11 @@
   - [The Matching Process](Serialization-Matching-Process#the-matching-process)
 * [[Form Requests]]
 * [[Authentication]]
+  - [[OAuth2]]
   - [Basic](Authentication#basic)
   - [Digest](Authentication#digest)
   - [CORS with Cookies](Authentication#cors-with-cookies)
   - [Custom](Authentication#custom)
-  - [[OAuth2]]
 * [[Headers API]]
 * Request Processing
   - [[Filter]]

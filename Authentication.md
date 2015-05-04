@@ -24,7 +24,7 @@ r.req("/url").auth(new BasicAuth("user", "passwd", true))...
 
 [HTTP Digest Auth](http://en.wikipedia.org/wiki/Digest_access_authentication) is another popular method of authentication. It is safer than Basic Auth but requires an additional round-trip.
 
-Fortunately, Requestor encapsulates all the complexity for us, leaving us to only inform username and password for authenticating.
+Fortunately, Requestor encapsulates all the necessary complexity, leaving us to only inform username and password to authenticate.
 
 ```java
 Requestor r = ...

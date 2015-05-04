@@ -16,7 +16,7 @@ There are two classes to authenticate OAuth2 requests in different ways:
 * OAuth2ByHeader - authenticates the request by providing the access token in the Authorization header.
 * OAuth2ByQueryParam - pass the access token as a query param (access_token) in the uri.
 
-Choose the one which is more appropriate according to your service provider.
+Choose the one which is more appropriate according to your service provider. Working examples are shown in the [AuthenticationActivity](https://github.com/reinert/requestor/blob/master/examples/requestor-showcase/src/main/java/io/reinert/requestor/examples/showcase/activity/AuthenticationActivity.java#L116-208) of the showcase sample.
 
 ### OAuth2 configuration
 

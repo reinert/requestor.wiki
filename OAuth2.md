@@ -18,6 +18,29 @@ There are two classes to authenticate OAuth2 requests in different ways:
 
 Choose the one which is more appropriate according to your service provider.
 
+### OAuth2 configuration
+
+There are some steps you must take in order to be qualified to execute OAuth2 requests. You must first register your app in the service provider. A *Redirect URI* will be requested to get the registration done. After registering, you'll a *Client ID* and Secret. As we're seeking to perform OAuth2 on the client side, you won't use the secret, only the id. Check the API docs of your service provider to find the exact endpoint you will authenticate against, i.e. the *Auth URL*, and the *Scopes* which you'll need access in order to consume the desired services.
+
+#### Redirect URI
+
+This is the exact URL which the service provider will redirect to after the user authenticates. This URL is registered in your app's informed and is provided by you.
+
+The redirect URL provided by the gwt-oauth2 library is **oauthWindow.html**, and is hosted at the base path of your GWT app. Remember to add this URL to your auth provider's redirect URLs whitelist, otherwise you will only receive errors indicating "the redirect URI does not match."
+
+For example, if your app is hosted at https://myapp.com and loads in the root of the domain, you should register the redirect uri as https://myapp.com/oauthWindow.html. If you want to test in your local machine you can add the redirect uri http://127.0.0.1/oauthWindow.html (or http://localhost/oauthWindow.html - remember it must be **exact**). If you're testing your app in a different port then you must specify it. If your service provider doesn't allow you to register redirect uris with a different root domain, you should map the domain to localhost in the net service of your machine (see this [question](http://stackoverflow.com/questions/16881051/using-localhost-at-microsoft-apps-as-a-redirect-domain)).
+
+#### Client ID
+
+The client id is obtained in your app's profile and you can use it as a constant in the application.
+
+#### Scopes
+
+The scopes are listed by the service provider somewhere in the api docs. You should familiarize yourself well with the documentation before you start using the api. Every service is included in some scope. The docs will list the scope(s) each service belongs.
+
+#### Auth URL
+
+This is the authentication endpoint. It's required to start the OAuth2 process.
 
 ### Installation
 

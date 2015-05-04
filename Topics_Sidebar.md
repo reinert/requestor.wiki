@@ -33,6 +33,7 @@
   - [Digest](Authentication#digest)
   - [CORS with Cookies](Authentication#cors-with-cookies)
   - [Custom](Authentication#custom)
+* [[OAuth2]]
 * [[Headers API]]
 * Request Processing
   - [[Filter]]

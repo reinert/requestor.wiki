@@ -1,4 +1,4 @@
-OAuth has become the preferred method of authentication for public APIs in the latest years. It's a very safe method to obtain user authorization to interact with service providers. But it comes with a cost: OAuth2 requires complex round-trips, including prompting third-part screens to authenticate.
+OAuth2 is a protocol that lets external apps request authorization to private details in a user’s account without getting their password. It's a safe way to interact with service providers. But it comes with a cost: OAuth2 requires complex round-trips, including prompting third-part screens to provide crendentials.
 
 Due to its extensible design, Requestor could provide OAauth2 support with the minimal effort. It's implemented in the `requestor-oauth2` extension, integrating the **gwt-oauth2** library. Thanks to this great lib, a smart cache system is provided too, automatically saving your app to always request new access tokens for each request. Requestor OAuth2 is intelligent and practical.
 

@@ -78,5 +78,5 @@ You must also import the `io.reinert.requestor.RequestorOAuth2` module descripto
 
 ### Known issues
 * If the user closes the authorization popup instead of allowing or denying, gwt-oauth2 doesn't fails the auth request and requestor never gets an answer, causing the request to be stuck in the authentication phase. This issue can only be solved in the gwt-oauth2 lib, and efforts are being made to solve it.
-* **Twitter** and **GitHub** have custom authentication workflows and are not supported by gwt-oauth2 by default.
+* Twitter, GitHub, LinkedIn, Yahoo! and Dropbox don't support OAuth2 in client-side.
  

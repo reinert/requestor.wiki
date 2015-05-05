@@ -14,14 +14,14 @@ r.req("/url")
         ...
 ```
 
-When calling `Requestor#req(String)` you actually receive a [`RequestSender`] which is a `RequestBuilder` but with additional dispatching capabilities.
+When calling `Requestor#req(String)` you actually receive a [`RequestInvoker`] which is a `RequestBuilder` but with additional dispatching capabilities.
 
-### HTTP Send Methods
-In order to send a request, you must call a **http send method** - method named similarly to the HTTP Method. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. The available HTTP Methods are: *GET*, *POST*, *PUT*, *DELETE*, *HEAD*, *PATCH* and *OPTIONS*.
+### Invoke Methods
+In order to send a request, you must call a **invoke method** - method named similarly to the HTTP Method. E.g, you can call `req.get()`, `req.post()`, `req.put()` and so on. The available HTTP Methods are: *GET*, *POST*, *PUT*, *DELETE*, *HEAD*, *PATCH* and *OPTIONS*.
 
 After calling a send method, the `RequestSender` gives you back a `Promise` which will enable you to handle the possible results of the request flexibly. The Promise interface returned depends on the Requestor API implementation you are using. Requestor-GDeferred, e.g., returns an own [`RequestPromise`] exposing GDeferred's Promise API.
 
-Http Send Methods can have up to three overloads:
+Invoke Methods can have up to three overloads:
 
 **1)** `{http-method}()`: The no-arg signature provides a `Promise<Void>`. It's then assumed that no payload will be received in the response.
 
@@ -62,7 +62,7 @@ r.req("/server/books")
 In the two-arg overload, the second argument can be any class extending from `Collection`. Notice that this method will always return a `Promise<Collection<T>>`, regardless of the second class passed. That happens because it's not possible to declare "generics of generics" in Java. 
 
 ### Reusing Request Builders
-When calling a http send method, the RequestSender builds a completely new request instance from the request under construction. It means that you can safely reuse a RequestSender instance to send several http requests without worrying if it can be modified by [later processing](Processing-Cycle).
+When calling a invoke method, the RequestInvoker builds a completely new request instance from the request under construction. It means that you can safely reuse a RequestInvoker instance to send several http requests without worrying if it can be modified by [later processing](Processing-Cycle).
 
 ### Headers
 In order to enhance your request with custom headers, you can resort to the `RequestBuilder#header(String, String)` or the `RequestBuilder#header(Header)` method. Using the [`Header`] class is particularly useful as Requestor API offers some [handful implementations](http://reinert.github.io/requestor/latest/javadoc/apidocs/io/reinert/requestor/header/package-summary.html).

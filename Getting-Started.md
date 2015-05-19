@@ -37,7 +37,7 @@ The jars are available at maven central. If you are not a maven user you can dow
   </project>
 ```
 
-**!!! IMPORTANT !!! Requestor dependencies must be declared before the GWT ones.**  See the [Showcase POM](https://github.com/reinert/requestor/blob/master/examples/requestor-showcase/pom.xml#L34-L67) as an example.
+**!!! IMPORTANT !!! Requestor dependencies must be declared before the GWT ones.**  See the [Showcase POM](https://github.com/reinert/requestor/blob/master/examples/requestor-showcase/pom.xml#L34-L63) as an example.
 
 ### Import the required modules in your GWT module descriptor
 

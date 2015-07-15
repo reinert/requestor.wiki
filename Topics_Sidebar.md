@@ -16,7 +16,7 @@
   - [[Overlay Types Serialization]]
   - JsInterop
 * Custom Serialization
- - Defining a Serializer
+  - Defining a Serializer
   - Defining a Deserializer
   - Defining a SerDes
   - JSON
@@ -43,7 +43,13 @@
   - [Upload](Files#upload)
   - [Download](Files#download)
 * Request Dispatching Customization
-* Tutorials
+
+###### Advanced Topics
+* DeferredFactory
+* Extending Requestor API
+* Integrating Promises APIs
+
+###### Tutorials
 
 ###### Dev Guide
 

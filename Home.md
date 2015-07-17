@@ -1,4 +1,4 @@
-Requestor is a powerful and extensible API for HTTP communication in GWT. Carefully designed to grow safely, it brings many features while expects many other without breaking backwards compatibility. You can rely on it to your next GWT project.
+Requestor is a powerful and extensible API for HTTP communication in GWT. Carefully designed to grow safely, it brings many features while expects many other without breaking backwards compatibility. You can rely on it for your next GWT project.
 
 Requestor focuses on HTTP consumption and its management throughout your application. Also it aims to simplify your job of requesting and handling responses by doing all the hard work of low-level parsing, serialization, etc. You'll be able to communicate via HTTP using only elements that interest to your Domain. Finally, the use of concepts like Method Chaining and Promises drastically reduces the amount of code written. You'll have a more beautiful software with Requestor.
 
